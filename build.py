@@ -116,76 +116,186 @@ T = {
     },
 }
 
+BIBTEX = ('<span class="k">@misc</span>{<span class="id">vaswani2017attention</span>,\n'
+          '  <span class="f">title</span>         = {{Attention Is All You Need}},\n'
+          '  <span class="f">author</span>        = {Vaswani, Ashish and Shazeer, Noam and others},\n'
+          '  <span class="f">year</span>          = {2017},\n'
+          '  <span class="f">eprint</span>        = {1706.03762},\n'
+          '  <span class="f">archiveprefix</span> = {arXiv},\n'
+          '  <span class="f">url</span>           = {https://arxiv.org/abs/1706.03762}\n}')
+APA = 'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <i>Attention is all you need</i>. arXiv. https://arxiv.org/abs/1706.03762'
+
+EXTRA = {
+    "en": {
+        "mast": ["Vol. 1.1", "A reading notebook for research papers", "Free Chrome extension"],
+        "meta": "Open access · No account · No tracking",
+        "aff": "Chrome extension · English &amp; Spanish",
+        "abstract": "Abstract", "keywords": "Keywords",
+        "fig1": "PaperLens reads the paper you have open and fills in its DOI, authors, year, journal and abstract.",
+        "fig": "Figure", "sec": ["Method", "Results", "Citation", "Data availability", "Appendix A", "Conclusion"],
+        "algo": "Reading a paper with PaperLens",
+        "algo_lines": [("<b>open</b> the paper or its PDF in Chrome", ""),
+                       ("<b>press</b> Alt+Shift+P", "title, authors, year, DOI filled in"),
+                       ("<b>for each</b> section <b>do</b>", ""),
+                       ("&nbsp;&nbsp;&nbsp;&nbsp;note objective, methods, results, limitations", "structured notes"),
+                       ("<b>tick</b> the checklist; rate; tag; file in a collection", ""),
+                       ("<b>return</b> BibTeX, APA 7 or Markdown", "ready for Zotero, LaTeX or Obsidian")],
+        "algo_kw": "Algorithm",
+        "data_stmt": "Statement",
+        "refs": "References",
+        "refs_items": ["Korat Solutions. <i>Website</i>.", "Korat Solutions (@koratsolutions). <i>Instagram</i>.",
+                       "Korat Solutions (@koratsolutions). <i>X</i>.", "Korat Solutions (@koratsolutions). <i>TikTok</i>.",
+                       "Korat Solutions (@koratsolutions). <i>YouTube</i>."],
+        "copy": "© 2026 Korat Solutions. Made for students and researchers.",
+    },
+    "es": {
+        "mast": ["Vol. 1.1", "Un cuaderno de lectura para papers", "Extensión gratis para Chrome"],
+        "meta": "Acceso abierto · Sin cuenta · Sin rastreo",
+        "aff": "Extensión de Chrome · Español e inglés",
+        "abstract": "Resumen", "keywords": "Palabras clave",
+        "fig1": "PaperLens lee el paper que tienes abierto y completa su DOI, autores, año, revista y resumen.",
+        "fig": "Figura", "sec": ["Método", "Resultados", "Citación", "Disponibilidad de datos", "Apéndice A", "Conclusión"],
+        "algo": "Leer un paper con PaperLens",
+        "algo_lines": [("<b>abrir</b> el paper o su PDF en Chrome", ""),
+                       ("<b>pulsar</b> Alt+Shift+P", "título, autores, año y DOI completos"),
+                       ("<b>para cada</b> sección <b>hacer</b>", ""),
+                       ("&nbsp;&nbsp;&nbsp;&nbsp;anotar objetivo, métodos, resultados, limitaciones", "notas estructuradas"),
+                       ("<b>marcar</b> el checklist; valorar; etiquetar; archivar en una colección", ""),
+                       ("<b>devolver</b> BibTeX, APA 7 o Markdown", "listo para Zotero, LaTeX u Obsidian")],
+        "algo_kw": "Algoritmo",
+        "data_stmt": "Declaración",
+        "refs": "Referencias",
+        "refs_items": ["Korat Solutions. <i>Sitio web</i>.", "Korat Solutions (@koratsolutions). <i>Instagram</i>.",
+                       "Korat Solutions (@koratsolutions). <i>X</i>.", "Korat Solutions (@koratsolutions). <i>TikTok</i>.",
+                       "Korat Solutions (@koratsolutions). <i>YouTube</i>."],
+        "copy": "© 2026 Korat Solutions. Hecho para estudiantes e investigadores.",
+    },
+}
+for _l in T:
+    T[_l].update(EXTRA[_l])
+
 CSS = """
-:root{--paper:#f5f8fc;--white:#fff;--ink:#0f1b2d;--mute:#41536b;--line:#d9e2ee;--sky:#1e9bf0;--sky2:#0b7fd1;--vio:#6d4bf0;--navy:#0f1b2d}
+:root{--paper:#fbf8f1;--sheet:#fffdf8;--ink:#1a2333;--mute:#4a5568;--line:#e4dccb;--navy:#0f1b2d;--sky:#1e9bf0;--sky2:#0b6fb8;--skyhl:#cfe8fc;--vio:#6d4bf0;--margin:#e8a3a3;
+--serif:"Iowan Old Style","Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:var(--sky2)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:18px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip;
+background-color:var(--paper);background-image:radial-gradient(rgba(120,100,60,.07) 1px,transparent 1.2px);background-size:5px 5px}
+a{color:var(--sky2);text-decoration-thickness:1px;text-underline-offset:3px}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:5;background:rgba(245,248,252,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:19px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sc{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+/* masthead */
+.mast{background:var(--navy);color:#c9d6e8}
+.mast .wrap{display:flex;gap:18px;justify-content:space-between;align-items:center;height:34px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mast span:nth-child(2){font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:14px;color:#fff}
+header.top{position:sticky;top:0;z-index:5;background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:3px double var(--navy)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font:700 24px/1 var(--serif);letter-spacing:-.01em}
 .brand img{width:32px;height:32px}
-nav.links{display:flex;gap:20px;margin-left:auto;font-size:15px}
-nav.links a{color:var(--mute);text-decoration:none}nav.links a:hover{color:var(--ink)}
-.lang{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--ink);text-decoration:none;background:var(--white)}
-.hero{padding:64px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
-h1 mark{background:linear-gradient(transparent 58%,#bfe3fd 58%);color:inherit;padding:0 .08em}
-.lead{font-size:19px;color:var(--mute);margin:0 0 28px;max-width:34em}
+nav.links{display:flex;gap:22px;margin-left:auto}
+nav.links a{color:var(--mute);text-decoration:none;font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+nav.links a:hover{color:var(--navy)}
+.lang{font-family:var(--sans);font-size:13px;font-weight:600;border:1.5px solid var(--navy);border-radius:3px;padding:4px 12px;color:var(--navy);text-decoration:none;background:var(--sheet)}
+/* hero = title page */
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--line);box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(40,30,10,.35),6px 6px 0 -1px var(--sheet),6px 6px 0 0 var(--line),12px 12px 0 -1px var(--sheet),12px 12px 0 0 var(--line);padding:44px 48px 40px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:30px;border-left:1.5px solid var(--margin)}
+.runhead{display:flex;white-space:nowrap;font-size:11.5px;justify-content:space-between;gap:12px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:26px}
+h1{font:700 clamp(36px,4.6vw,56px)/1.06 var(--serif);letter-spacing:-.02em;margin:0 0 18px;color:var(--navy);text-wrap:balance}
+h1 mark,.hl{background:linear-gradient(transparent 55%,var(--skyhl) 55%);color:inherit;padding:0 .06em}
+.byline{margin:0 0 24px;font-size:17px}.byline b{font-weight:700}.byline sup{color:var(--vio)}
+.byline small{display:block;font-size:14px;color:var(--mute);font-style:italic}
+.abstract{border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);padding:14px 0 16px;margin:0 0 22px;text-align:justify;hyphens:auto}
+.abstract b{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.kw{font-size:15.5px;color:var(--mute);margin:0 0 26px}.kw b{font-style:normal;color:var(--ink);font-weight:700}.kw i{color:var(--ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:14px 20px;font-weight:700;font-size:16px;text-decoration:none;min-height:48px}
-.btn-main{background:var(--navy);color:#fff;box-shadow:0 6px 0 var(--sky)}
-.btn-main:hover{transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:4px;padding:13px 20px;font:700 15.5px/1.2 var(--sans);text-decoration:none;min-height:48px}
+.btn-main{background:var(--navy);color:#fff;box-shadow:4px 4px 0 var(--sky)}
 .btn-main.soon{cursor:default}
-.btn-ghost{background:var(--white);color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost{background:var(--sheet);color:var(--navy);border:1.5px solid var(--navy)}
+.btn-ghost:hover{background:var(--skyhl)}
 .btn svg{width:18px;height:18px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.badges li{font-size:14px;font-weight:600;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-.shot{position:relative;justify-self:center;width:min(100%,420px)}
-.shot img{border-radius:18px;border:8px solid var(--navy);box-shadow:0 30px 60px -20px rgba(15,27,45,.45)}
-.shot .dark{position:absolute;width:52%;right:-14%;bottom:-8%;border-width:5px}
-section{padding:72px 0}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em;margin:0 0 30px;text-wrap:balance}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;margin-bottom:14px}
-.steps h3{margin:0 0 6px;font-size:19px}.steps p{margin:0;color:var(--mute)}
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
-.feat:nth-child(even) .fig{order:-1}
-.feat h3{font-size:26px;line-height:1.15;margin:0 0 10px}.feat p{margin:0;color:var(--mute);max-width:32em}
-.fig{display:flex;justify-content:center;background:linear-gradient(160deg,#e3f1fd,#eee9ff);border-radius:22px;padding:30px}
-.fig img{width:min(100%,360px);border-radius:14px;border:6px solid var(--navy)}
-.band{background:var(--navy);color:#e7eef8}
-.band h2{color:#fff}.band p{color:#b8c6da;max-width:46em;font-size:18px}
-.cite{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
-.cite li{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#17283f;border:1px solid #2a4060;border-radius:8px;padding:6px 12px;color:#cfe3f7}
-.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.checks{list-style:none;padding:0;margin:0}
-.checks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.checks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
-details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}
+/* figures */
+figure{margin:0}
+.plate{position:relative;background-color:#f4f8fc;background-image:linear-gradient(rgba(30,155,240,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(30,155,240,.13) 1px,transparent 1px);background-size:22px 22px;border:1px solid #cfdceb;padding:30px;display:flex;justify-content:center}
+.plate img{width:min(100%,340px);border:1px solid var(--navy);box-shadow:5px 5px 0 rgba(15,27,45,.18);background:#fff}
+.ribbon{position:absolute;top:-8px;right:34px;width:26px;height:58px;background:var(--vio);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);box-shadow:inset 0 6px 0 rgba(0,0,0,.18)}
+figcaption{font-size:15.5px;line-height:1.5;color:var(--mute);margin-top:12px}
+figcaption b{color:var(--ink);font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+.hero figure{position:sticky;top:110px}
+/* sections */
+section{padding:76px 0;border-top:1px solid var(--line)}
+.kick{display:block;color:var(--vio);margin-bottom:8px}
+h2{font:700 clamp(28px,3.4vw,40px)/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 30px;color:var(--navy);text-wrap:balance}
+h2 .n{color:var(--sky);margin-right:.35em;font-variant-numeric:oldstyle-nums}
+/* algorithm */
+.algo{background:var(--sheet);border-top:2px solid var(--navy);border-bottom:2px solid var(--navy);max-width:880px;font-size:17px}
+.algo .cap{border-bottom:1px solid var(--navy);padding:10px 16px}.algo .cap b{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+.algo ol{margin:0;padding:12px 16px 14px 56px;font-family:var(--mono);font-size:15px;line-height:2}
+.algo li::marker{color:var(--mute);font-size:13px}
+.algo .c{color:#2f8a4a;font-family:var(--serif);font-style:italic;font-size:15.5px;margin-left:10px}
+.algo .c::before{content:"▷ "}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:36px 0 0;max-width:980px}
+.steps li{border-left:3px solid var(--sky);padding:2px 0 2px 16px}
+.steps h3{margin:0 0 4px;font:700 19px/1.3 var(--serif)}.steps p{margin:0;color:var(--mute);font-size:16.5px}
+/* results */
+.results{background-image:repeating-linear-gradient(transparent 0 33px,rgba(30,155,240,.10) 33px 34px)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:center;padding:34px 0}
+.feat+.feat{border-top:1px dashed var(--line)}
+.feat:nth-child(even) figure{order:-1}
+.feat h3{font:700 27px/1.15 var(--serif);margin:0 0 10px;color:var(--navy)}
+.feat h3 .n{color:var(--sky);font-size:.8em;margin-right:.4em}
+.feat p{margin:0;color:var(--mute);max-width:32em}
+/* citation */
+.cite{background:var(--navy);color:#dbe5f2;border-top:0}
+.cite h2{color:#fff}.cite h2 .n{color:#7cc4f7}.cite .kick{color:#b6a6ff}
+.cite p.lead{color:#b8c6da;max-width:46em;font-size:18.5px}
+.cites{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:30px}
+.card{background:#fffdf8;color:var(--ink);border-radius:3px;padding:0;overflow:hidden;box-shadow:6px 6px 0 var(--sky)}
+.card .tab{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:#efe9db;border-bottom:1px solid var(--line);padding:8px 14px;color:var(--mute)}
+.card pre{margin:0;padding:16px;font:14px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.card pre .k{color:var(--vio);font-weight:700}.card pre .id{color:#b3541e}.card pre .f{color:var(--sky2)}
+.card .apa{margin:0;padding:16px 16px 18px 40px;text-indent:-24px;font-size:16.5px;line-height:1.6}
+/* data availability */
+.priv .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.stmt{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--vio);padding:22px 26px}
+.stmt .sc{color:var(--vio)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"✓";flex:none;font:700 15px/24px var(--sans);width:24px;height:24px;text-align:center;border:1.5px solid var(--sky);color:var(--sky2);border-radius:50%;margin-top:2px}
+/* appendix */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--navy)}
+summary{cursor:pointer;font-weight:700;padding:16px 36px 16px 0;list-style:none;position:relative;font-size:18.5px}
+summary .q{font-family:var(--sans);font-size:13px;color:var(--vio);margin-right:12px;letter-spacing:.06em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--sky2);font-size:22px;line-height:1}
+summary::after{content:"+";position:absolute;right:4px;top:12px;color:var(--sky2);font:400 24px var(--sans)}
 details[open] summary::after{content:"–"}
-details p{margin:0 0 16px;color:var(--mute)}
-.final{text-align:center;background:linear-gradient(160deg,#e3f1fd,#eee9ff)}
-.final .ctas{justify-content:center}.final p{color:var(--mute);margin:-14px 0 26px}
-footer{background:var(--navy);color:#b8c6da;padding:40px 0;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-footer a{color:#e7eef8}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#17283f;border:1px solid #2a4060;color:#e7eef8}
-.social a:hover,.social a:focus-visible{background:var(--sky);border-color:var(--sky)}
+details p{margin:0 0 18px 38px;color:var(--mute)}
+/* conclusion */
+.final{text-align:center;background-color:var(--sheet)}
+.final h2{margin-bottom:10px}.final .ctas{justify-content:center}.final p{color:var(--mute);margin:0 0 26px;font-style:italic}
+/* references footer */
+footer{background:#f1ebdd;border-top:3px double var(--navy);padding:44px 0 34px;font-size:15.5px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:40px;align-items:start}
+footer h2{font-size:22px;margin:0 0 12px}
+footer ol{margin:0;padding:0;list-style:none;counter-reset:r}
+footer ol li{counter-increment:r;padding-left:38px;text-indent:-38px;margin-bottom:6px;color:var(--mute)}
+footer ol li::before{content:"[" counter(r) "]";display:inline-block;width:38px;text-indent:0;color:var(--ink);font-family:var(--mono);font-size:14px}
+footer a{word-break:break-word}
+.social{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--sheet);border:1.5px solid var(--navy);color:var(--navy)}
+.social a:hover,.social a:focus-visible{background:var(--navy);color:#fff}
 .social svg{width:20px;height:20px}
-.kofi{background:#ff5e5b;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none}
-.small{font-size:14px}
+.kofi{display:inline-block;background:#ff5e5b;color:#fff;border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
+.copy{margin-top:30px;padding-top:16px;border-top:1px solid #d9cfb9;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
-@media(max-width:860px){.hero .wrap,.feat,.priv .wrap{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .fig{order:0}.steps{grid-template-columns:minmax(0,1fr)}nav.links{display:none}.lang{margin-left:auto}.shot .dark{display:none}.hero{padding-top:36px}}
+@media(max-width:900px){.hero .wrap,.feat,.priv .wrap,.cites,footer .grid{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) figure{order:0}.steps{grid-template-columns:minmax(0,1fr)}
+nav.links{display:none}.lang{margin-left:auto}.hero{padding-top:28px}.sheet{padding:30px 22px 28px 34px}.sheet::before{left:18px}.hero figure{position:static}
+.mast span:nth-child(1),.mast span:nth-child(3){display:none}.mast .wrap{justify-content:center}.runhead span:last-child{display:none}.algo .c{display:block;margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -203,7 +313,6 @@ def esc(s):
 
 
 CHROME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.97 13.75 4.9 6.6M15.03 13.75l-4.1 7.1"/></svg>'
-HEART = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
 
 
 def cta(t, lang, place):
@@ -220,6 +329,7 @@ def page(lang):
     t = T[lang]
     url = BASE + t["path"]
     r = t["root"]
+    sec = t["sec"]
     ids = ["how", "features", "privacy", "faq"]
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t["nav"]))
     app = {
@@ -236,12 +346,18 @@ def page(lang):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
     shots = r + f"assets/{lang}/"
     feats = "".join(
-        f'<article class="feat"><div><h3>{h}</h3><p>{p}</p></div>'
-        f'<div class="fig"><img src="{shots}{img}.webp" width="840" height="1140" loading="lazy" alt="{esc(t["alt"][img])}"></div></article>'
-        for img, h, p in t["feats"])
+        f'<article class="feat"><div><h3><span class="n">2.{i}</span>{h}</h3><p>{p}</p></div>'
+        f'<figure><div class="plate"><img src="{shots}{img + ("_dark" if img == "01_paper" else "")}.webp" width="840" height="1140" loading="lazy" alt="{esc(t["alt"][img])}"></div>'
+        f'<figcaption><b>{t["fig"]} {i + 1}.</b>{t["alt"][img]}.</figcaption></figure></article>'
+        for i, (img, h, p) in enumerate(t["feats"], start=1))
+    algo = "".join(f'<li>{code}{f"<span class=c>{c}</span>" if c else ""}</li>' for code, c in t["algo_lines"])
     steps = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["how"])
-    faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    faqs = "".join(f'<details><summary><span class="q">A.{i}</span>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(t["faq"], 1))
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{icon(k, p)}</a>' for n, u, p, k in SOCIAL)
+    refs = "".join(f'<li>{txt} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>'
+                   for txt, (_, u, _p, _k) in zip(t["refs_items"], SOCIAL))
+    kws = "; ".join(f"<i>{b}</i>" for b in t["badges"])
+    priv_href = f"{r}privacy/{'#es' if lang == 'es' else ''}"
     title = t["title"]
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -271,6 +387,7 @@ def page(lang):
 <style>{CSS}</style>
 </head>
 <body>
+<div class="mast"><div class="wrap">{"".join(f"<span>{m}</span>" for m in t['mast'])}</div></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="{url}"><img src="{r}assets/icon128.png" width="32" height="32" alt="">PaperLens</a>
 <nav class="links" aria-label="Main">{nav}</nav>
@@ -278,27 +395,35 @@ def page(lang):
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div>
+<article class="sheet">
+<div class="runhead sc"><span>PaperLens</span><span>{t['meta']}</span></div>
 <h1>{t['h1']}</h1>
-<p class="lead">{t['lead']}</p>
+<p class="byline"><b>Korat Solutions</b><sup>1</sup><small><sup>1</sup> {t['aff']} · <a href="https://koratsolutions.dev">koratsolutions.dev</a></small></p>
+<p class="abstract"><b>{t['abstract']}</b>{t['lead']}</p>
+<p class="kw"><b>{t['keywords']}:</b> {kws}</p>
 {cta(t, lang, 'hero')}
-<ul class="badges">{"".join(f"<li>{b}</li>" for b in t['badges'])}</ul>
-</div>
-<div class="shot"><img src="{shots}01_paper.webp" width="840" height="1140" alt="{esc(t['alt']['01_paper'])}" fetchpriority="high"><img class="dark" src="{shots}01_paper_dark.webp" width="840" height="1140" alt="" loading="lazy"></div>
+</article>
+<figure><div class="plate"><span class="ribbon" aria-hidden="true"></span><img src="{shots}01_paper.webp" width="840" height="1140" alt="{esc(t['alt']['01_paper'])}" fetchpriority="high"></div>
+<figcaption><b>{t['fig']} 1.</b>{t['fig1']}</figcaption></figure>
 </div></div>
-<section id="how"><div class="wrap"><h2>{t['how_h']}</h2><ol class="steps">{steps}</ol></div></section>
-<section id="features"><div class="wrap"><h2>{t['feat_h']}</h2>{feats}</div></section>
-<section class="band"><div class="wrap"><h2>{t['cite_h']}</h2><p>{t['cite_p']}</p>
-<ul class="cite"><li>@article{{…}}</li><li>APA 7</li><li>Markdown</li><li>JSON</li></ul></div></section>
-<section id="privacy" class="priv"><div class="wrap"><div><h2>{t['priv_h']}</h2><p><a href="{r}privacy/{'#es' if lang == 'es' else ''}">{t['priv_link']}</a></p></div>
-<ul class="checks">{"".join(f"<li>{x}</li>" for x in t['priv'])}</ul></div></section>
-<section id="faq"><div class="wrap" style="max-width:820px"><h2>{t['faq_h']}</h2>{faqs}</div></section>
-<section class="final"><div class="wrap"><h2>{t['final_h']}</h2><p>{t['final_p']}</p>{cta(t, lang, 'final')}</div></section>
+<section id="how"><div class="wrap"><span class="kick sc">{sec[0]}</span><h2><span class="n">1</span>{t['how_h']}</h2>
+<div class="algo"><div class="cap"><b>{t['algo_kw']} 1</b>{t['algo']}</div><ol>{algo}</ol></div>
+<ol class="steps">{steps}</ol></div></section>
+<section id="features" class="results"><div class="wrap"><span class="kick sc">{sec[1]}</span><h2><span class="n">2</span>{t['feat_h']}</h2>{feats}</div></section>
+<section class="cite"><div class="wrap"><span class="kick sc">{sec[2]}</span><h2><span class="n">3</span>{t['cite_h']}</h2><p class="lead">{t['cite_p']}</p>
+<div class="cites"><div class="card"><div class="tab">BibTeX · .bib</div><pre>{BIBTEX}</pre></div>
+<div class="card"><div class="tab">APA 7</div><p class="apa">{APA}</p></div></div></div></section>
+<section id="privacy" class="priv"><div class="wrap"><div><span class="kick sc">{sec[3]}</span><h2><span class="n">4</span>{t['priv_h']}</h2><p><a href="{priv_href}">{t['priv_link']}</a></p></div>
+<div class="stmt"><span class="sc">{t['data_stmt']}</span><ul class="checks">{"".join(f"<li>{x}</li>" for x in t['priv'])}</ul></div></div></section>
+<section id="faq"><div class="wrap" style="max-width:860px"><span class="kick sc">{sec[4]}</span><h2>{t['faq_h']}</h2>{faqs}</div></section>
+<section class="final"><div class="wrap"><span class="kick sc">{sec[5]}</span><h2>{t['final_h']}</h2><p>{t['final_p']}</p>{cta(t, lang, 'final')}</div></section>
 </main>
 <footer><div class="wrap">
-<div><strong style="color:#fff">{t['made']}</strong><br><span class="small"><a href="https://koratsolutions.dev">koratsolutions.dev</a> · {EMAIL} · <a href="{r}privacy/{'#es' if lang == 'es' else ''}">{t['privacy']}</a></span></div>
-<div class="social" aria-label="{t['follow']}">{social}</div>
-<a class="kofi" href="{KOFI}" target="_blank" rel="noopener">{t['donate']}</a>
+<div class="grid">
+<div><h2>{t['refs']}</h2><ol>{refs}<li>{EMAIL}</li></ol></div>
+<div><div class="social" aria-label="{t['follow']}">{social}</div><a class="kofi" href="{KOFI}" target="_blank" rel="noopener">{t['donate']}</a></div>
+</div>
+<div class="copy"><span>{t['copy']}</span><a href="{priv_href}">{t['privacy']}</a></div>
 </div></footer>
 </body>
 </html>
@@ -315,13 +440,16 @@ PRIVACY = """<!DOCTYPE html>
 <link rel="canonical" href="__BASE__privacy/">
 <link rel="icon" href="../assets/icon32.png" type="image/png">
 <style>
-body{margin:0;background:#f5f8fc;color:#0f1b2d;font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#fbf8f1;color:#1a2333;font:18px/1.7 "Iowan Old Style","Charter","Sitka Text",Cambria,Georgia,serif}
+.wrap{background:#fffdf8;border-left:1px solid #e4dccb;border-right:1px solid #e4dccb}
+h1,h2{color:#0f1b2d}h2{border-bottom:1px solid #e4dccb;padding-bottom:4px}
+table{font-family:system-ui,"Segoe UI",sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:48px 22px 80px}
 a{color:#0b7fd1}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#0f1b2d;text-decoration:none;margin-bottom:34px}
 .brand img{width:36px;height:36px}h1{font-size:34px;line-height:1.1;margin:0 0 6px}h2{font-size:21px;margin:34px 0 8px}
 .date{color:#41536b;margin:0 0 20px}.switch{display:inline-block;margin-bottom:24px;font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}td,th{border-bottom:1px solid #d9e2ee;padding:9px 8px 9px 0;text-align:left;vertical-align:top}
-hr{border:0;border-top:2px solid #0f1b2d;margin:56px 0}
+hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 </style>
 </head>
 <body><div class="wrap">
