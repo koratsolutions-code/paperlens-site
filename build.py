@@ -13,8 +13,7 @@ STORE_URL = ""  # Chrome Web Store listing, when published
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
-    ("koratsolutions.dev", "https://koratsolutions.dev",
-     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>', "stroke"),
+    ("Korat Solutions", "https://koratsolutions.dev", "korat-k.png", "img"),
     ("Instagram", "https://www.instagram.com/koratsolutions",
      '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>', "stroke"),
     ("X", "https://x.com/koratsolutions",
@@ -32,16 +31,18 @@ T = {
         "desc": "Free Chrome extension for reading academic papers: saves the paper with its details filled in, structured notes, a reading checklist and BibTeX/APA export. No account, no tracking.",
         "nav": ["How it works", "Features", "Privacy", "FAQ"],
         "h1": "Get what matters out of every paper, <mark>fast.</mark>",
-        "lead": "PaperLens saves the paper you are reading with its title, authors, year, journal, DOI and abstract already filled in. Then you take structured notes, tick a reading checklist and export a clean citation.",
+        "lead": "PaperLens saves the paper you are reading with its title, authors, year, journal, DOI and abstract already filled in. It reads the paper's sections, suggests your notes and pulls out the key figures. Then you tick a reading checklist, copy a 30-second card and export a clean citation.",
         "cta_soon": "Coming soon to the Chrome Web Store", "cta_store": "Add to Chrome — it's free",
         "cta_follow": "Follow the launch on Instagram",
         "badges": ["Free", "No account", "Works with Zotero", "English & Spanish"],
         "how_h": "How it works",
         "how": [("Open a paper", "The article page or the PDF, in Chrome."),
-                ("Save it in one click", "Click PaperLens or press Alt+Shift+P. The details fill themselves in."),
+                ("Save it in one click", "Click PaperLens or press Alt+Shift+L. The details fill themselves in."),
                 ("Note, tick, export", "Structured notes, a reading checklist, then Markdown, BibTeX or APA.")],
         "feat_h": "Everything you need to read a paper properly",
         "feats": [
+            ("06_quick", "Suggested notes from the paper itself", "PaperLens reads the Methods, Results and Discussion and proposes a short passage for your objective, hypothesis, methods, results and limitations. Add or discard each one with a click. It also lists the key figures (n, p values, 95% CIs, odds ratios, effect sizes) and the captions of every figure and table."),
+            ("07_brief", "A 30-second card for every paper", "The APA citation, objective, method, main result, limitation and key figures in one view. Copy it to Word, Google Docs, Notion or your group chat. Select any text and press Alt+Shift+K, Alt+Shift+M or Alt+Shift+Q, or right-click it, to send it straight to a note."),
             ("01_paper", "Details filled in for you", "PaperLens reads the page's academic tags (citation_*, Dublin Core, schema.org) and the first pages of the PDF, including PDFs embedded in repositories and viewers. You can also analyze a PDF from your computer."),
             ("03_notes", "Notes with a structure", "Objective, hypothesis, methods, key results, limitations, useful quotes, personal notes and your citation decision. Every paper ends up with the same clear card."),
             ("02_checklist", "A checklist that keeps you honest", "Seven reading checkpoints with a progress bar, plus status, a 5-star rating, tags and collections for each chapter or project."),
@@ -66,7 +67,8 @@ T = {
         "final_p": "Free, private and in English and Spanish.",
         "follow": "Follow Korat Solutions", "donate": "Support on Ko-fi", "privacy": "Privacy",
         "made": "Made by Korat Solutions",
-        "alt": {"01_paper": "PaperLens popup with the details detected from a paper", "02_checklist": "Reading checklist with progress",
+        "alt": {"06_quick": "Quick extract with suggested notes from a paper", "07_brief": "30-second card with citation, objective, method, result and limitation",
+                "01_paper": "PaperLens popup with the details detected from a paper", "02_checklist": "Reading checklist with progress",
                 "03_notes": "Structured notes of a paper", "04_library": "PaperLens library with saved papers",
                 "05_stats": "Reading stats by status and collection"},
     },
@@ -76,16 +78,18 @@ T = {
         "desc": "Extensión gratis de Chrome para leer papers académicos: guarda el paper con sus datos completos, notas estructuradas, checklist de lectura y exportación a BibTeX y APA. Sin cuenta y sin rastreo.",
         "nav": ["Cómo funciona", "Funciones", "Privacidad", "Preguntas"],
         "h1": "Saca lo importante de cada paper, <mark>rápido.</mark>",
-        "lead": "PaperLens guarda el paper que estás leyendo con su título, autores, año, revista, DOI y resumen ya completos. Luego tomas notas estructuradas, marcas un checklist de lectura y exportas una cita limpia.",
+        "lead": "PaperLens guarda el paper que estás leyendo con su título, autores, año, revista, DOI y resumen ya completos. Lee las secciones del paper, te sugiere las notas y saca las cifras clave. Luego marcas un checklist de lectura, copias una ficha de 30 segundos y exportas una cita limpia.",
         "cta_soon": "Muy pronto en Chrome Web Store", "cta_store": "Agregar a Chrome, es gratis",
         "cta_follow": "Sigue el lanzamiento en Instagram",
         "badges": ["Gratis", "Sin cuenta", "Funciona con Zotero", "Español e inglés"],
         "how_h": "Cómo funciona",
         "how": [("Abre un paper", "La página del artículo o el PDF, en Chrome."),
-                ("Guárdalo en un clic", "Haz clic en PaperLens o pulsa Alt+Shift+P. Los datos se completan solos."),
+                ("Guárdalo en un clic", "Haz clic en PaperLens o pulsa Alt+Shift+L. Los datos se completan solos."),
                 ("Anota, marca, exporta", "Notas estructuradas, un checklist de lectura y luego Markdown, BibTeX o APA.")],
         "feat_h": "Todo lo que necesitas para leer bien un paper",
         "feats": [
+            ("06_quick", "Notas sugeridas desde el propio paper", "PaperLens lee los Métodos, Resultados y Discusión y propone un fragmento corto para tu objetivo, hipótesis, métodos, resultados y limitaciones. Añade o descarta cada uno con un clic. También lista las cifras clave (n, valores p, IC 95 %, odds ratios, tamaños de efecto) y los títulos de cada figura y tabla."),
+            ("07_brief", "Una ficha de 30 segundos por paper", "La cita APA, el objetivo, el método, el resultado principal, la limitación y las cifras clave en una sola vista. Cópiala a Word, Google Docs, Notion o al chat de tu grupo. Selecciona cualquier texto y pulsa Alt+Shift+K, Alt+Shift+M o Alt+Shift+Q, o haz clic derecho, para enviarlo directo a una nota."),
             ("01_paper", "Los datos se completan solos", "PaperLens lee las etiquetas académicas de la página (citation_*, Dublin Core, schema.org) y las primeras páginas del PDF, incluidos los PDF incrustados en repositorios y visores. También puedes analizar un PDF de tu equipo."),
             ("03_notes", "Notas con estructura", "Objetivo, hipótesis, métodos, resultados clave, limitaciones, citas útiles, notas personales y tu decisión de cita. Cada paper termina con la misma ficha clara."),
             ("02_checklist", "Un checklist para leer a fondo", "Siete puntos de lectura con barra de progreso, más estado, valoración de 5 estrellas, etiquetas y colecciones para cada capítulo o proyecto."),
@@ -110,7 +114,8 @@ T = {
         "final_p": "Gratis, privado y en español e inglés.",
         "follow": "Sigue a Korat Solutions", "donate": "Apoya en Ko-fi", "privacy": "Privacidad",
         "made": "Hecho por Korat Solutions",
-        "alt": {"01_paper": "Popup de PaperLens con los datos detectados de un paper", "02_checklist": "Checklist de lectura con progreso",
+        "alt": {"06_quick": "Extracción rápida con notas sugeridas de un paper", "07_brief": "Ficha de 30 segundos con cita, objetivo, método, resultado y limitación",
+                "01_paper": "Popup de PaperLens con los datos detectados de un paper", "02_checklist": "Checklist de lectura con progreso",
                 "03_notes": "Notas estructuradas de un paper", "04_library": "Biblioteca de PaperLens con papers guardados",
                 "05_stats": "Métricas de lectura por estado y colección"},
     },
@@ -131,15 +136,16 @@ EXTRA = {
         "meta": "Open access · No account · No tracking",
         "aff": "Chrome extension · English &amp; Spanish",
         "abstract": "Abstract", "keywords": "Keywords",
-        "fig1": "PaperLens reads the paper you have open and fills in its DOI, authors, year, journal and abstract.",
+        "fig1": "PaperLens saves the paper you have open, lists its key figures and keeps a 30-second card one click away.",
         "fig": "Figure", "sec": ["Method", "Results", "Citation", "Data availability", "Appendix A", "Conclusion"],
         "algo": "Reading a paper with PaperLens",
         "algo_lines": [("<b>open</b> the paper or its PDF in Chrome", ""),
-                       ("<b>press</b> Alt+Shift+P", "title, authors, year, DOI filled in"),
+                       ("<b>press</b> Alt+Shift+L", "title, authors, year, DOI filled in"),
+                       ("<b>accept</b> the suggested notes and key figures", "read from Methods, Results, Discussion"),
                        ("<b>for each</b> section <b>do</b>", ""),
-                       ("&nbsp;&nbsp;&nbsp;&nbsp;note objective, methods, results, limitations", "structured notes"),
+                       ("&nbsp;&nbsp;&nbsp;&nbsp;send a selection to a note with Alt+Shift+K, M or Q", "or right-click"),
                        ("<b>tick</b> the checklist; rate; tag; file in a collection", ""),
-                       ("<b>return</b> BibTeX, APA 7 or Markdown", "ready for Zotero, LaTeX or Obsidian")],
+                       ("<b>return</b> a 30-second card, BibTeX, APA 7 or Markdown", "ready for Zotero, LaTeX or Obsidian")],
         "algo_kw": "Algorithm",
         "data_stmt": "Statement",
         "refs": "References",
@@ -153,15 +159,16 @@ EXTRA = {
         "meta": "Acceso abierto · Sin cuenta · Sin rastreo",
         "aff": "Extensión de Chrome · Español e inglés",
         "abstract": "Resumen", "keywords": "Palabras clave",
-        "fig1": "PaperLens lee el paper que tienes abierto y completa su DOI, autores, año, revista y resumen.",
+        "fig1": "PaperLens guarda el paper que tienes abierto, lista sus cifras clave y deja una ficha de 30 segundos a un clic.",
         "fig": "Figura", "sec": ["Método", "Resultados", "Citación", "Disponibilidad de datos", "Apéndice A", "Conclusión"],
         "algo": "Leer un paper con PaperLens",
         "algo_lines": [("<b>abrir</b> el paper o su PDF en Chrome", ""),
-                       ("<b>pulsar</b> Alt+Shift+P", "título, autores, año y DOI completos"),
+                       ("<b>pulsar</b> Alt+Shift+L", "título, autores, año y DOI completos"),
+                       ("<b>aceptar</b> las notas sugeridas y las cifras clave", "leídas de Métodos, Resultados, Discusión"),
                        ("<b>para cada</b> sección <b>hacer</b>", ""),
-                       ("&nbsp;&nbsp;&nbsp;&nbsp;anotar objetivo, métodos, resultados, limitaciones", "notas estructuradas"),
+                       ("&nbsp;&nbsp;&nbsp;&nbsp;enviar una selección a una nota con Alt+Shift+K, M o Q", "o clic derecho"),
                        ("<b>marcar</b> el checklist; valorar; etiquetar; archivar en una colección", ""),
-                       ("<b>devolver</b> BibTeX, APA 7 o Markdown", "listo para Zotero, LaTeX u Obsidian")],
+                       ("<b>devolver</b> una ficha de 30 s, BibTeX, APA 7 o Markdown", "listo para Zotero, LaTeX u Obsidian")],
         "algo_kw": "Algoritmo",
         "data_stmt": "Declaración",
         "refs": "Referencias",
@@ -289,7 +296,7 @@ footer a{word-break:break-word}
 .social{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--sheet);border:1.5px solid var(--navy);color:var(--navy)}
 .social a:hover,.social a:focus-visible{background:var(--navy);color:#fff}
-.social svg{width:20px;height:20px}
+.social svg{width:20px;height:20px}.social img{width:24px;height:24px}.social a:has(img):hover,.social a:has(img):focus-visible{background:var(--skyhl);color:var(--navy)}
 .kofi{display:inline-block;background:#ff5e5b;color:#fff;border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
 .copy{margin-top:30px;padding-top:16px;border-top:1px solid #d9cfb9;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
@@ -353,7 +360,9 @@ def page(lang):
     algo = "".join(f'<li>{code}{f"<span class=c>{c}</span>" if c else ""}</li>' for code, c in t["algo_lines"])
     steps = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["how"])
     faqs = "".join(f'<details><summary><span class="q">A.{i}</span>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(t["faq"], 1))
-    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{icon(k, p)}</a>' for n, u, p, k in SOCIAL)
+    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">'
+                     + (f'<img src="{r}assets/{p}" width="22" height="22" alt="">' if k == "img" else icon(k, p)) + '</a>'
+                     for n, u, p, k in SOCIAL)
     refs = "".join(f'<li>{txt} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>'
                    for txt, (_, u, _p, _k) in zip(t["refs_items"], SOCIAL))
     kws = "; ".join(f"<i>{b}</i>" for b in t["badges"])
@@ -456,7 +465,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <a class="brand" href="../"><img src="../assets/icon128.png" width="36" height="36" alt="">PaperLens</a>
 <a class="switch" href="#es">Leer en español ↓</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: December 10, 2026 · Version 1.1.0</p>
+<p class="date">Last updated: December 10, 2026 · Version 1.2.0</p>
 <p>PaperLens is a Chrome extension by Korat Solutions for reading academic papers and keeping structured notes about them. This policy explains what it does with data. In short: <strong>PaperLens does not collect, transmit, share or sell any personal data.</strong></p>
 <h2>Data stored on your device</h2>
 <p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, and your settings (language and theme). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first.</p>
@@ -465,7 +474,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>activeTab, scripting</td><td>When you click the PaperLens icon, it reads the title, URL and academic metadata of that tab only, to save the paper. It does not read other tabs or browse in the background, and it does not change the page.</td></tr>
 <tr><td>Optional access to a site</td><td>If a paper shows a PDF hosted on another site, Chrome asks your permission for that site. With it, PaperLens downloads that PDF directly from the site, without sending your cookies, and reads it on your device. You can decline.</td></tr>
 <tr><td>storage</td><td>Keeps your library in this browser.</td></tr>
-<tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link and its confirmation notice.</td></tr></table>
+<tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link, "Add to PaperLens" on selected text, and their confirmation notices.</td></tr>
+<tr><td>Keyboard shortcuts</td><td>When you press a PaperLens shortcut, it reads the text you selected in that tab, only at that moment, and adds it to your note.</td></tr></table>
 <h2>What PaperLens does not do</h2>
 <p>No account or sign-up. No analytics, tracking, advertising or cookies. No data sold or shared with third parties. No remote code: everything, including the bundled PDF reader (pdf.js), ships inside the extension.</p>
 <h2>Links in the extension</h2>
@@ -477,7 +487,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <hr>
 <section id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="date">Última actualización: 10 de diciembre de 2026 · Versión 1.1.0</p>
+<p class="date">Última actualización: 10 de diciembre de 2026 · Versión 1.2.0</p>
 <p>PaperLens es una extensión de Chrome de Korat Solutions para leer papers académicos y guardar notas estructuradas sobre ellos. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, transmite, comparte ni vende datos personales.</strong></p>
 <h2>Datos guardados en tu equipo</h2>
 <p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, y tus ajustes (idioma y tema). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON.</p>
@@ -486,7 +496,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>activeTab, scripting</td><td>Cuando haces clic en el icono de PaperLens, lee el título, la URL y los metadatos académicos solo de esa pestaña, para guardar el paper. No lee otras pestañas ni navega en segundo plano, y no modifica la página.</td></tr>
 <tr><td>Acceso opcional a un sitio</td><td>Si un paper muestra un PDF alojado en otro sitio, Chrome te pide permiso para ese sitio. Con él, PaperLens descarga ese PDF directo desde el sitio, sin enviar tus cookies, y lo lee en tu equipo. Puedes negarlo.</td></tr>
 <tr><td>storage</td><td>Guarda tu biblioteca en este navegador.</td></tr>
-<tr><td>contextMenus, notifications</td><td>«Save to PaperLens» sobre un enlace y su aviso de confirmación.</td></tr></table>
+<tr><td>contextMenus, notifications</td><td>«Guardar en PaperLens» sobre un enlace, «Añadir a PaperLens» sobre texto seleccionado y sus avisos de confirmación.</td></tr>
+<tr><td>Atajos de teclado</td><td>Cuando pulsas un atajo de PaperLens, lee el texto que seleccionaste en esa pestaña, solo en ese momento, y lo añade a tu nota.</td></tr></table>
 <h2>Lo que PaperLens no hace</h2>
 <p>Sin cuenta ni registro. Sin analítica, rastreo, publicidad ni cookies. No vende ni comparte datos con terceros. Sin código remoto: todo, incluido el lector de PDF (pdf.js), va dentro de la extensión.</p>
 <h2>Enlaces en la extensión</h2>
