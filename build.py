@@ -132,7 +132,7 @@ APA = 'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.
 
 EXTRA = {
     "en": {
-        "mast": ["Vol. 1.1", "A reading notebook for research papers", "Free Chrome extension"],
+        "mast": ["Vol. 1.0", "A reading notebook for research papers", "Free Chrome extension"],
         "meta": "Open access · No account · No tracking",
         "aff": "Chrome extension · English &amp; Spanish",
         "abstract": "Abstract", "keywords": "Keywords",
@@ -155,7 +155,7 @@ EXTRA = {
         "copy": "© 2026 Korat Solutions. Made for students and researchers.",
     },
     "es": {
-        "mast": ["Vol. 1.1", "Un cuaderno de lectura para papers", "Extensión gratis para Chrome"],
+        "mast": ["Vol. 1.0", "Un cuaderno de lectura para papers", "Extensión gratis para Chrome"],
         "meta": "Acceso abierto · Sin cuenta · Sin rastreo",
         "aff": "Extensión de Chrome · Español e inglés",
         "abstract": "Resumen", "keywords": "Palabras clave",
@@ -465,7 +465,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <a class="brand" href="../"><img src="../assets/icon128.png" width="36" height="36" alt="">PaperLens</a>
 <a class="switch" href="#es">Leer en español ↓</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: December 10, 2026 · Version 1.2.0</p>
+<p class="date">Last updated: December 10, 2026 · Version 1.0.0</p>
 <p>PaperLens is a Chrome extension by Korat Solutions for reading academic papers and keeping structured notes about them. This policy explains what it does with data. In short: <strong>PaperLens does not collect, transmit, share or sell any personal data.</strong></p>
 <h2>Data stored on your device</h2>
 <p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, and your settings (language and theme). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first.</p>
@@ -487,7 +487,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <hr>
 <section id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="date">Última actualización: 10 de diciembre de 2026 · Versión 1.2.0</p>
+<p class="date">Última actualización: 10 de diciembre de 2026 · Versión 1.0.0</p>
 <p>PaperLens es una extensión de Chrome de Korat Solutions para leer papers académicos y guardar notas estructuradas sobre ellos. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, transmite, comparte ni vende datos personales.</strong></p>
 <h2>Datos guardados en tu equipo</h2>
 <p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, y tus ajustes (idioma y tema). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON.</p>
