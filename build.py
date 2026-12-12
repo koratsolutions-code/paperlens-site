@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
-STORE_URL = ""  # Chrome Web Store listing, when published
+STORE_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"  # Chrome Web Store listing
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
