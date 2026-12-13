@@ -1,15 +1,15 @@
 """Builds the PaperLens landing (EN at /, ES at /es/) and the privacy page.
 
 Run:  python build.py
-Edit STORE_URL once the Chrome Web Store listing exists: the buttons then
-change from "Coming soon" to "Add to Chrome".
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
-STORE_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"  # Chrome Web Store listing
+CHROME_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"
+EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/paperlens-%E2%80%93-notas-y-citas/eobbngghjkippkpnifpeaijmpgiaeima"
+VERSION = "1.0.1"
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
@@ -27,16 +27,15 @@ SOCIAL = [
 T = {
     "en": {
         "path": "", "root": "", "locale": "en_US", "other": "es/", "other_label": "Español",
-        "title": "PaperLens – Get what matters out of every paper | Free Chrome extension",
-        "desc": "Free Chrome extension for reading academic papers: saves the paper with its details filled in, structured notes, a reading checklist and BibTeX/APA export. No account, no tracking.",
+        "title": "PaperLens – Get what matters out of every paper | Free extension for Chrome and Edge",
+        "desc": "Read academic papers in Chrome and Edge for free. Save paper details, take structured notes, use a reading checklist and export BibTeX or APA citations. No account, no tracking.",
         "nav": ["How it works", "Features", "Privacy", "FAQ"],
         "h1": "Get what matters out of every paper, <mark>fast.</mark>",
         "lead": "PaperLens saves the paper you are reading with its title, authors, year, journal, DOI and abstract already filled in. It reads the paper's sections, suggests your notes and pulls out the key figures. Then you tick a reading checklist, copy a 30-second card and export a clean citation.",
-        "cta_soon": "Coming soon to the Chrome Web Store", "cta_store": "Add to Chrome — it's free",
-        "cta_follow": "Follow the launch on Instagram",
+        "cta_chrome": "Add to Chrome", "cta_edge": "Add to Edge",
         "badges": ["Free", "No account", "Works with Zotero", "English & Spanish"],
         "how_h": "How it works",
-        "how": [("Open a paper", "The article page or the PDF, in Chrome."),
+        "how": [("Open a paper", "The article page or the PDF, in Chrome or Edge."),
                 ("Save it in one click", "Click PaperLens or press Alt+Shift+L. The details fill themselves in."),
                 ("Note, tick, export", "Structured notes, a reading checklist, then Markdown, BibTeX or APA.")],
         "feat_h": "Everything you need to read a paper properly",
@@ -53,15 +52,15 @@ T = {
         "cite_p": "PaperLens does not try to replace Zotero or Mendeley. It is where you think about a paper. When you are done, export BibTeX ready for Zotero, Mendeley or LaTeX (authors joined with “and”, special characters escaped, arXiv as eprint), copy an APA 7 citation, or download your notes as Markdown for Obsidian or Notion.",
         "priv_h": "Your papers stay in your browser",
         "priv": ["No account and no sign-up.", "No server: notes are saved with chrome.storage.local.", "No analytics and no tracking.",
-                 "It only reads the tab where you open it, when you open it.", "A PDF from another site? Chrome asks you first."],
+                 "It only reads the tab where you open it, when you open it.", "A PDF from another site? Your browser asks you first."],
         "priv_link": "Read the privacy policy",
         "faq_h": "Questions",
         "faq": [
             ("Is PaperLens free?", "Yes. Every feature is included. If it helps you, you can support Korat Solutions on Ko-fi."),
-            ("Does it work with PDFs?", "Yes. Open the PDF in Chrome and save it: PaperLens reads its first pages to find the title, authors, year, DOI and sections. It also works with PDFs embedded in repository pages and with PDFs on your computer."),
+            ("Does it work with PDFs?", "Yes. Open the PDF in Chrome or Edge and save it: PaperLens reads its first pages to find the title, authors, year, DOI and sections. It also works with PDFs embedded in repository pages and with PDFs on your computer."),
             ("Does it replace Zotero?", "No, it works next to it. Keep Zotero for your references and use PaperLens for reading notes; BibTeX export moves citations between them."),
             ("Where are my notes saved?", "Only in your browser. You can export the whole library to a JSON file as a backup and import it again on another computer."),
-            ("Which browsers does it support?", "Google Chrome, and other Chromium browsers that install Chrome Web Store extensions."),
+            ("Which browsers does it support?", "Install PaperLens from the Chrome Web Store for Google Chrome or from Microsoft Edge Add-ons for Edge."),
         ],
         "final_h": "Read your next paper with PaperLens",
         "final_p": "Free, private and in English and Spanish.",
@@ -74,16 +73,15 @@ T = {
     },
     "es": {
         "path": "es/", "root": "../", "locale": "es_ES", "other": "../", "other_label": "English",
-        "title": "PaperLens – Saca lo importante de cada paper | Extensión gratis para Chrome",
-        "desc": "Extensión gratis de Chrome para leer papers académicos: guarda el paper con sus datos completos, notas estructuradas, checklist de lectura y exportación a BibTeX y APA. Sin cuenta y sin rastreo.",
+        "title": "PaperLens – Saca lo importante de cada paper | Extensión gratis para Chrome y Edge",
+        "desc": "Lee papers académicos gratis en Chrome y Edge. Guarda sus datos, toma notas estructuradas, usa la lista de lectura y exporta citas en BibTeX o APA. Sin cuenta y sin rastreo.",
         "nav": ["Cómo funciona", "Funciones", "Privacidad", "Preguntas"],
         "h1": "Saca lo importante de cada paper, <mark>rápido.</mark>",
         "lead": "PaperLens guarda el paper que estás leyendo con su título, autores, año, revista, DOI y resumen ya completos. Lee las secciones del paper, te sugiere las notas y saca las cifras clave. Luego marcas un checklist de lectura, copias una ficha de 30 segundos y exportas una cita limpia.",
-        "cta_soon": "Muy pronto en Chrome Web Store", "cta_store": "Agregar a Chrome, es gratis",
-        "cta_follow": "Sigue el lanzamiento en Instagram",
+        "cta_chrome": "Agregar a Chrome", "cta_edge": "Agregar a Edge",
         "badges": ["Gratis", "Sin cuenta", "Funciona con Zotero", "Español e inglés"],
         "how_h": "Cómo funciona",
-        "how": [("Abre un paper", "La página del artículo o el PDF, en Chrome."),
+        "how": [("Abre un paper", "La página del artículo o el PDF, en Chrome o Edge."),
                 ("Guárdalo en un clic", "Haz clic en PaperLens o pulsa Alt+Shift+L. Los datos se completan solos."),
                 ("Anota, marca, exporta", "Notas estructuradas, un checklist de lectura y luego Markdown, BibTeX o APA.")],
         "feat_h": "Todo lo que necesitas para leer bien un paper",
@@ -100,15 +98,15 @@ T = {
         "cite_p": "PaperLens no busca reemplazar a Zotero ni a Mendeley. Es donde piensas sobre un paper. Al terminar, exporta BibTeX listo para Zotero, Mendeley o LaTeX (autores unidos con «and», caracteres especiales escapados y arXiv como eprint), copia una cita APA 7 o descarga tus notas en Markdown para Obsidian o Notion.",
         "priv_h": "Tus papers se quedan en tu navegador",
         "priv": ["Sin cuenta ni registro.", "Sin servidor: las notas se guardan con chrome.storage.local.", "Sin analítica y sin rastreo.",
-                 "Solo lee la pestaña donde lo abres, cuando lo abres.", "¿Un PDF de otro sitio? Chrome te pide permiso antes."],
+                 "Solo lee la pestaña donde lo abres, cuando lo abres.", "¿Un PDF de otro sitio? El navegador te pide permiso antes."],
         "priv_link": "Leer la política de privacidad",
         "faq_h": "Preguntas",
         "faq": [
             ("¿PaperLens es gratis?", "Sí. Todas las funciones están incluidas. Si te sirve, puedes apoyar a Korat Solutions en Ko-fi."),
-            ("¿Funciona con PDF?", "Sí. Abre el PDF en Chrome y guárdalo: PaperLens lee sus primeras páginas para encontrar el título, los autores, el año, el DOI y las secciones. También funciona con PDF incrustados en páginas de repositorios y con PDF de tu equipo."),
+            ("¿Funciona con PDF?", "Sí. Abre el PDF en Chrome o Edge y guárdalo: PaperLens lee sus primeras páginas para encontrar el título, los autores, el año, el DOI y las secciones. También funciona con PDF incrustados en páginas de repositorios y con PDF de tu equipo."),
             ("¿Reemplaza a Zotero?", "No, funciona junto a él. Usa Zotero para tus referencias y PaperLens para tus notas de lectura; la exportación a BibTeX mueve las citas entre ambos."),
             ("¿Dónde se guardan mis notas?", "Solo en tu navegador. Puedes exportar toda la biblioteca a un archivo JSON como copia de seguridad e importarla en otro equipo."),
-            ("¿En qué navegadores funciona?", "Google Chrome y otros navegadores Chromium que instalan extensiones de Chrome Web Store."),
+            ("¿En qué navegadores funciona?", "Instala PaperLens desde Chrome Web Store para Google Chrome o desde Microsoft Edge Add-ons para Edge."),
         ],
         "final_h": "Lee tu próximo paper con PaperLens",
         "final_p": "Gratis, privado y en español e inglés.",
@@ -132,14 +130,14 @@ APA = 'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.
 
 EXTRA = {
     "en": {
-        "mast": ["Vol. 1.0", "A reading notebook for research papers", "Free Chrome extension"],
+        "mast": [f"Vol. {VERSION}", "A reading notebook for research papers", "Free extension for Chrome and Edge"],
         "meta": "Open access · No account · No tracking",
-        "aff": "Chrome extension · English &amp; Spanish",
+        "aff": "Chrome &amp; Edge · English &amp; Spanish",
         "abstract": "Abstract", "keywords": "Keywords",
         "fig1": "PaperLens saves the paper you have open, lists its key figures and keeps a 30-second card one click away.",
         "fig": "Figure", "sec": ["Method", "Results", "Citation", "Data availability", "Appendix A", "Conclusion"],
         "algo": "Reading a paper with PaperLens",
-        "algo_lines": [("<b>open</b> the paper or its PDF in Chrome", ""),
+        "algo_lines": [("<b>open</b> the paper or its PDF in Chrome or Edge", ""),
                        ("<b>press</b> Alt+Shift+L", "title, authors, year, DOI filled in"),
                        ("<b>accept</b> the suggested notes and key figures", "read from Methods, Results, Discussion"),
                        ("<b>for each</b> section <b>do</b>", ""),
@@ -155,14 +153,14 @@ EXTRA = {
         "copy": "© 2026 Korat Solutions. Made for students and researchers.",
     },
     "es": {
-        "mast": ["Vol. 1.0", "Un cuaderno de lectura para papers", "Extensión gratis para Chrome"],
+        "mast": [f"Vol. {VERSION}", "Un cuaderno de lectura para papers", "Extensión gratis para Chrome y Edge"],
         "meta": "Acceso abierto · Sin cuenta · Sin rastreo",
-        "aff": "Extensión de Chrome · Español e inglés",
+        "aff": "Chrome y Edge · Español e inglés",
         "abstract": "Resumen", "keywords": "Palabras clave",
         "fig1": "PaperLens guarda el paper que tienes abierto, lista sus cifras clave y deja una ficha de 30 segundos a un clic.",
         "fig": "Figura", "sec": ["Método", "Resultados", "Citación", "Disponibilidad de datos", "Apéndice A", "Conclusión"],
         "algo": "Leer un paper con PaperLens",
-        "algo_lines": [("<b>abrir</b> el paper o su PDF en Chrome", ""),
+        "algo_lines": [("<b>abrir</b> el paper o su PDF en Chrome o Edge", ""),
                        ("<b>pulsar</b> Alt+Shift+L", "título, autores, año y DOI completos"),
                        ("<b>aceptar</b> las notas sugeridas y las cifras clave", "leídas de Métodos, Resultados, Discusión"),
                        ("<b>para cada</b> sección <b>hacer</b>", ""),
@@ -182,7 +180,7 @@ for _l in T:
     T[_l].update(EXTRA[_l])
 
 CSS = """
-:root{--paper:#fbf8f1;--sheet:#fffdf8;--ink:#1a2333;--mute:#4a5568;--line:#e4dccb;--navy:#0f1b2d;--sky:#1e9bf0;--sky2:#0b6fb8;--skyhl:#cfe8fc;--vio:#6d4bf0;--margin:#e8a3a3;
+:root{--paper:#fbf8f1;--sheet:#fffdf8;--ink:#1a2333;--mute:#4a5568;--line:#e4dccb;--navy:#0f1b2d;--sky:#1e9bf0;--sky2:#0966aa;--skyhl:#cfe8fc;--vio:#6d4bf0;--margin:#e8a3a3;
 --serif:"Iowan Old Style","Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -220,10 +218,11 @@ h1 mark,.hl{background:linear-gradient(transparent 55%,var(--skyhl) 55%);color:i
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:9px;border-radius:4px;padding:13px 20px;font:700 15.5px/1.2 var(--sans);text-decoration:none;min-height:48px}
 .btn-main{background:var(--navy);color:#fff;box-shadow:4px 4px 0 var(--sky)}
-.btn-main.soon{cursor:default}
+.btn-main:hover{background:var(--ink)}
 .btn-ghost{background:var(--sheet);color:var(--navy);border:1.5px solid var(--navy)}
 .btn-ghost:hover{background:var(--skyhl)}
 .btn svg{width:18px;height:18px}
+@media(max-width:520px){.ctas .btn{width:100%;justify-content:center}}
 /* figures */
 figure{margin:0}
 .plate{position:relative;background-color:#f4f8fc;background-image:linear-gradient(rgba(30,155,240,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(30,155,240,.13) 1px,transparent 1px);background-size:22px 22px;border:1px solid #cfdceb;padding:30px;display:flex;justify-content:center}
@@ -236,13 +235,13 @@ figcaption b{color:var(--ink);font-family:var(--sans);font-size:13px;letter-spac
 section{padding:76px 0;border-top:1px solid var(--line)}
 .kick{display:block;color:var(--vio);margin-bottom:8px}
 h2{font:700 clamp(28px,3.4vw,40px)/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 30px;color:var(--navy);text-wrap:balance}
-h2 .n{color:var(--sky);margin-right:.35em;font-variant-numeric:oldstyle-nums}
+h2 .n{color:var(--sky2);margin-right:.35em;font-variant-numeric:oldstyle-nums}
 /* algorithm */
 .algo{background:var(--sheet);border-top:2px solid var(--navy);border-bottom:2px solid var(--navy);max-width:880px;font-size:17px}
 .algo .cap{border-bottom:1px solid var(--navy);padding:10px 16px}.algo .cap b{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .algo ol{margin:0;padding:12px 16px 14px 56px;font-family:var(--mono);font-size:15px;line-height:2}
 .algo li::marker{color:var(--mute);font-size:13px}
-.algo .c{color:#2f8a4a;font-family:var(--serif);font-style:italic;font-size:15.5px;margin-left:10px}
+.algo .c{color:#27783f;font-family:var(--serif);font-style:italic;font-size:15.5px;margin-left:10px}
 .algo .c::before{content:"▷ "}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:36px 0 0;max-width:980px}
 .steps li{border-left:3px solid var(--sky);padding:2px 0 2px 16px}
@@ -253,7 +252,7 @@ h2 .n{color:var(--sky);margin-right:.35em;font-variant-numeric:oldstyle-nums}
 .feat+.feat{border-top:1px dashed var(--line)}
 .feat:nth-child(even) figure{order:-1}
 .feat h3{font:700 27px/1.15 var(--serif);margin:0 0 10px;color:var(--navy)}
-.feat h3 .n{color:var(--sky);font-size:.8em;margin-right:.4em}
+.feat h3 .n{color:var(--sky2);font-size:.8em;margin-right:.4em}
 .feat p{margin:0;color:var(--mute);max-width:32em}
 /* citation */
 .cite{background:var(--navy);color:#dbe5f2;border-top:0}
@@ -297,7 +296,7 @@ footer a{word-break:break-word}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--sheet);border:1.5px solid var(--navy);color:var(--navy)}
 .social a:hover,.social a:focus-visible{background:var(--navy);color:#fff}
 .social svg{width:20px;height:20px}.social img{width:24px;height:24px}.social a:has(img):hover,.social a:has(img):focus-visible{background:var(--skyhl);color:var(--navy)}
-.kofi{display:inline-block;background:#ff5e5b;color:#fff;border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
+.kofi{display:inline-block;background:#ff5e5b;color:var(--navy);border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
 .copy{margin-top:30px;padding-top:16px;border-top:1px solid #d9cfb9;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
 @media(max-width:900px){.hero .wrap,.feat,.priv .wrap,.cites,footer .grid{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) figure{order:0}.steps{grid-template-columns:minmax(0,1fr)}
@@ -320,16 +319,14 @@ def esc(s):
 
 
 CHROME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.97 13.75 4.9 6.6M15.03 13.75l-4.1 7.1"/></svg>'
+EDGE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 13.5c0 4.5-3.6 7.5-8.2 7.5C7.4 21 3 16.9 3 11.6 3 6.6 7 3 12 3c5.3 0 9 3.4 9 7.6 0 2.6-2.2 4.2-4.9 4.2-2.4 0-4-1.2-4-3 0-1 .5-1.7 1.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.3 9.6c-3.6-.6-6.8 1.9-6.8 5.2 0 2.9 2.6 5.3 6.2 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 
 
 def cta(t, lang, place):
     utm = f"?utm_source=paperlens-site&utm_medium=landing&utm_campaign={lang}-{place}"
-    if STORE_URL:
-        main = f'<a class="btn btn-main" href="{STORE_URL}{utm}" rel="noopener">{CHROME}{t["cta_store"]}</a>'
-    else:
-        main = f'<span class="btn btn-main soon" role="note">{CHROME}{t["cta_soon"]}</span>'
-    follow = f'<a class="btn btn-ghost" href="https://www.instagram.com/koratsolutions" target="_blank" rel="noopener">{t["cta_follow"]}</a>'
-    return f'<div class="ctas">{main}{"" if STORE_URL else follow}</div>'
+    chrome = f'<a class="btn btn-main" href="{esc(CHROME_URL + utm)}" rel="noopener">{CHROME}{t["cta_chrome"]}</a>'
+    edge = f'<a class="btn btn-ghost" href="{esc(EDGE_URL + utm)}" rel="noopener">{EDGE}{t["cta_edge"]}</a>'
+    return f'<div class="ctas">{chrome}{edge}</div>'
 
 
 def page(lang):
@@ -341,14 +338,13 @@ def page(lang):
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in zip(ids, t["nav"]))
     app = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaperLens",
-        "applicationCategory": "EducationalApplication", "operatingSystem": "Google Chrome",
+        "applicationCategory": "EducationalApplication", "operatingSystem": ["Google Chrome", "Microsoft Edge"],
+        "softwareVersion": VERSION, "downloadUrl": [CHROME_URL, EDGE_URL],
         "description": t["desc"], "url": url, "inLanguage": ["en", "es"],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "publisher": {"@type": "Organization", "name": "Korat Solutions", "url": "https://koratsolutions.dev",
                       "sameAs": [s[1] for s in SOCIAL[1:]]},
     }
-    if STORE_URL:
-        app["downloadUrl"] = STORE_URL
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
     shots = r + f"assets/{lang}/"
@@ -454,7 +450,7 @@ body{margin:0;background:#fbf8f1;color:#1a2333;font:18px/1.7 "Iowan Old Style","
 h1,h2{color:#0f1b2d}h2{border-bottom:1px solid #e4dccb;padding-bottom:4px}
 table{font-family:system-ui,"Segoe UI",sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:48px 22px 80px}
-a{color:#0b7fd1}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#0f1b2d;text-decoration:none;margin-bottom:34px}
+a{color:#0966aa}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#0f1b2d;text-decoration:none;margin-bottom:34px}
 .brand img{width:36px;height:36px}h1{font-size:34px;line-height:1.1;margin:0 0 6px}h2{font-size:21px;margin:34px 0 8px}
 .date{color:#41536b;margin:0 0 20px}.switch{display:inline-block;margin-bottom:24px;font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}td,th{border-bottom:1px solid #d9e2ee;padding:9px 8px 9px 0;text-align:left;vertical-align:top}
@@ -465,14 +461,14 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <a class="brand" href="../"><img src="../assets/icon128.png" width="36" height="36" alt="">PaperLens</a>
 <a class="switch" href="#es">Leer en español ↓</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: December 10, 2026 · Version 1.0.0</p>
-<p>PaperLens is a Chrome extension by Korat Solutions for reading academic papers and keeping structured notes about them. This policy explains what it does with data. In short: <strong>PaperLens does not collect, transmit, share or sell any personal data.</strong></p>
+<p class="date">Last updated: December 13, 2026 · Version @VERSION@</p>
+<p>PaperLens is a Chrome and Edge extension by Korat Solutions that helps you read academic papers and take structured notes. This policy explains what it does with data. In short: <strong>PaperLens does not collect, transmit, share or sell any personal data.</strong></p>
 <h2>Data stored on your device</h2>
 <p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, and your settings (language and theme). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first.</p>
 <h2>What PaperLens reads and when</h2>
 <table><tr><th>Permission</th><th>Why</th></tr>
 <tr><td>activeTab, scripting</td><td>When you click the PaperLens icon, it reads the title, URL and academic metadata of that tab only, to save the paper. It does not read other tabs or browse in the background, and it does not change the page.</td></tr>
-<tr><td>Optional access to a site</td><td>If a paper shows a PDF hosted on another site, Chrome asks your permission for that site. With it, PaperLens downloads that PDF directly from the site, without sending your cookies, and reads it on your device. You can decline.</td></tr>
+<tr><td>Optional access to a site</td><td>If a paper shows a PDF hosted on another site, Your browser asks your permission for that site. With it, PaperLens downloads that PDF directly from the site, without sending your cookies, and reads it on your device. You can decline.</td></tr>
 <tr><td>storage</td><td>Keeps your library in this browser.</td></tr>
 <tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link, "Add to PaperLens" on selected text, and their confirmation notices.</td></tr>
 <tr><td>Keyboard shortcuts</td><td>When you press a PaperLens shortcut, it reads the text you selected in that tab, only at that moment, and adds it to your note.</td></tr></table>
@@ -487,14 +483,14 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <hr>
 <section id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="date">Última actualización: 10 de diciembre de 2026 · Versión 1.0.0</p>
-<p>PaperLens es una extensión de Chrome de Korat Solutions para leer papers académicos y guardar notas estructuradas sobre ellos. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, transmite, comparte ni vende datos personales.</strong></p>
+<p class="date">Última actualización: 13 de diciembre de 2026 · Versión @VERSION@</p>
+<p>PaperLens es una extensión de Korat Solutions para Chrome y Edge que permite leer artículos académicos y guardar notas estructuradas. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, transmite, comparte ni vende datos personales.</strong></p>
 <h2>Datos guardados en tu equipo</h2>
 <p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, y tus ajustes (idioma y tema). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON.</p>
 <h2>Qué lee PaperLens y cuándo</h2>
 <table><tr><th>Permiso</th><th>Para qué</th></tr>
 <tr><td>activeTab, scripting</td><td>Cuando haces clic en el icono de PaperLens, lee el título, la URL y los metadatos académicos solo de esa pestaña, para guardar el paper. No lee otras pestañas ni navega en segundo plano, y no modifica la página.</td></tr>
-<tr><td>Acceso opcional a un sitio</td><td>Si un paper muestra un PDF alojado en otro sitio, Chrome te pide permiso para ese sitio. Con él, PaperLens descarga ese PDF directo desde el sitio, sin enviar tus cookies, y lo lee en tu equipo. Puedes negarlo.</td></tr>
+<tr><td>Acceso opcional a un sitio</td><td>Si un paper muestra un PDF alojado en otro sitio, El navegador te pide permiso para ese sitio. Con él, PaperLens descarga ese PDF directo desde el sitio, sin enviar tus cookies, y lo lee en tu equipo. Puedes negarlo.</td></tr>
 <tr><td>storage</td><td>Guarda tu biblioteca en este navegador.</td></tr>
 <tr><td>contextMenus, notifications</td><td>«Guardar en PaperLens» sobre un enlace, «Añadir a PaperLens» sobre texto seleccionado y sus avisos de confirmación.</td></tr>
 <tr><td>Atajos de teclado</td><td>Cuando pulsas un atajo de PaperLens, lee el texto que seleccionaste en esa pestaña, solo en ese momento, y lo añade a tu nota.</td></tr></table>
@@ -517,10 +513,10 @@ def main():
     (ROOT / "es" / "index.html").write_text(page("es"), encoding="utf-8")
     (ROOT / "privacy").mkdir(exist_ok=True)
     (ROOT / "privacy" / "index.html").write_text(
-        PRIVACY.replace("__BASE__", BASE).replace("__EMAIL__", EMAIL).replace(" (also shown as text: " + EMAIL + ")", ""), encoding="utf-8")
+        PRIVACY.replace("@VERSION@", VERSION).replace("__BASE__", BASE).replace("__EMAIL__", EMAIL).replace(" (also shown as text: " + EMAIL + ")", ""), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-10</lastmod></url>\n" for p in ("", "es/", "privacy/"))
+        + "".join(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-13</lastmod></url>\n" for p in ("", "es/", "privacy/"))
         + "</urlset>\n", encoding="utf-8")
     print("built")
 
