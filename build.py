@@ -9,7 +9,7 @@ ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
 CHROME_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"
 EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/paperlens-%E2%80%93-notas-y-citas/eobbngghjkippkpnifpeaijmpgiaeima"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
@@ -28,38 +28,40 @@ T = {
     "en": {
         "path": "", "root": "", "locale": "en_US", "other": "es/", "other_label": "Español",
         "title": "PaperLens – Get what matters out of every paper | Free extension for Chrome and Edge",
-        "desc": "Read academic papers in Chrome and Edge for free. Save paper details, take structured notes, use a reading checklist and export BibTeX or APA citations. No account, no tracking.",
+        "desc": "Read academic papers in Chrome and Edge for free. Save paper details, take notes with a reading template for each study type, keep them open in the side panel and export BibTeX or APA citations. No account, no tracking.",
         "nav": ["How it works", "Features", "Privacy", "FAQ"],
         "h1": "Get what matters out of every paper, <mark>fast.</mark>",
-        "lead": "PaperLens saves the paper you are reading with its title, authors, year, journal, DOI and abstract already filled in. It reads the paper's sections, suggests your notes and pulls out the key figures. Then you tick a reading checklist, copy a 30-second card and export a clean citation.",
+        "lead": "PaperLens saves the paper you are reading with its title, authors, year, journal, DOI and abstract already filled in. It reads the paper's sections, suggests your notes and pulls out the key figures. Pick the reading template for the kind of study, tick its checklist, copy a 30-second card and export a clean citation.",
         "cta_chrome": "Add to Chrome", "cta_edge": "Add to Edge",
         "badges": ["Free", "No account", "Works with Zotero", "English & Spanish"],
         "how_h": "How it works",
         "how": [("Open a paper", "The article page or the PDF, in Chrome or Edge."),
                 ("Save it in one click", "Click PaperLens or press Alt+Shift+L. The details fill themselves in."),
-                ("Note, tick, export", "Structured notes, a reading checklist, then Markdown, BibTeX or APA.")],
+                ("Note, tick, export", "Notes and a checklist for the study type, in the popup or the side panel, then Markdown, BibTeX or APA.")],
         "feat_h": "Everything you need to read a paper properly",
         "feats": [
             ("06_quick", "Suggested notes from the paper itself", "PaperLens reads the Methods, Results and Discussion and proposes a short passage for your objective, hypothesis, methods, results and limitations. Add or discard each one with a click. It also lists the key figures (n, p values, 95% CIs, odds ratios, effect sizes) and the captions of every figure and table."),
+            ("08_templates", "A reading template for each kind of study", "Generic, clinical trial, systematic review or meta-analysis, qualitative study, machine learning and humanities. Each one has its own notes and a critical appraisal checklist drawn from CONSORT, PRISMA, CASP and similar guides. A reading quality bar shows how far you have read the paper."),
+            ("09_panel", "Notes next to the paper, in the side panel", "Open PaperLens in the browser's side panel and keep writing while you read. It follows the tab you are on, saves as you type, and anything you send with right-click shows up there at once."),
+            ("10_custom", "Make the templates your own", "Duplicate a template and adapt it to your field, or start one from scratch: add, rename and reorder notes and checklist items. Share it with your research group as a JSON file."),
             ("07_brief", "A 30-second card for every paper", "The APA citation, objective, method, main result, limitation and key figures in one view. Copy it to Word, Google Docs, Notion or your group chat. Select any text and press Alt+Shift+K, Alt+Shift+M or Alt+Shift+Q, or right-click it, to send it straight to a note."),
             ("01_paper", "Details filled in for you", "PaperLens reads the page's academic tags (citation_*, Dublin Core, schema.org) and the first pages of the PDF, including PDFs embedded in repositories and viewers. You can also analyze a PDF from your computer."),
-            ("03_notes", "Notes with a structure", "Objective, hypothesis, methods, key results, limitations, useful quotes, personal notes and your citation decision. Every paper ends up with the same clear card."),
-            ("02_checklist", "A checklist that keeps you honest", "Seven reading checkpoints with a progress bar, plus status, a 5-star rating, tags and collections for each chapter or project."),
-            ("04_library", "Your library, searchable", "Search titles, authors, tags and notes. Filter by collection, sort by date, year, rating or status, and update several papers at once."),
-            ("05_stats", "See how your reading goes", "Papers by status and collection, checklist progress and papers saved per week."),
+            ("04_library", "Your library, with what you left half-read", "Each paper shows its reading quality. Filter the papers you started and did not finish, search titles, authors, tags and notes, sort by quality, date or rating, and update several papers at once."),
+            ("05_stats", "See how your reading goes", "Average reading quality, papers per level (skimmed, partial, thorough), papers by status and collection, and papers saved per week."),
         ],
         "cite_h": "Your reading notebook, next to your reference manager",
         "cite_p": "PaperLens does not try to replace Zotero or Mendeley. It is where you think about a paper. When you are done, export BibTeX ready for Zotero, Mendeley or LaTeX (authors joined with “and”, special characters escaped, arXiv as eprint), copy an APA 7 citation, or download your notes as Markdown for Obsidian or Notion.",
         "priv_h": "Your papers stay in your browser",
         "priv": ["No account and no sign-up.", "No server: notes are saved with chrome.storage.local.", "No analytics and no tracking.",
-                 "It only reads the tab where you open it, when you open it.", "A PDF from another site? Your browser asks you first."],
+                 "It reads a page only when you save a paper or send text to a note.", "A PDF from another site? Your browser asks you first."],
         "priv_link": "Read the privacy policy",
         "faq_h": "Questions",
         "faq": [
             ("Is PaperLens free?", "Yes. Every feature is included. If it helps you, you can support Korat Solutions on Ko-fi."),
             ("Does it work with PDFs?", "Yes. Open the PDF in Chrome or Edge and save it: PaperLens reads its first pages to find the title, authors, year, DOI and sections. It also works with PDFs embedded in repository pages and with PDFs on your computer."),
             ("Does it replace Zotero?", "No, it works next to it. Keep Zotero for your references and use PaperLens for reading notes; BibTeX export moves citations between them."),
-            ("Where are my notes saved?", "Only in your browser. You can export the whole library to a JSON file as a backup and import it again on another computer."),
+            ("Where are my notes saved?", "Only in your browser. You can export the whole library, with your templates, to a JSON file as a backup and import it again on another computer."),
+            ("Can I use my own reading template?", "Yes. Duplicate a built-in template or create a new one, and export it as JSON so your research group can import the same template."),
             ("Which browsers does it support?", "Install PaperLens from the Chrome Web Store for Google Chrome or from Microsoft Edge Add-ons for Edge."),
         ],
         "final_h": "Read your next paper with PaperLens",
@@ -67,45 +69,48 @@ T = {
         "follow": "Follow Korat Solutions", "donate": "Support on Ko-fi", "privacy": "Privacy",
         "made": "Made by Korat Solutions",
         "alt": {"06_quick": "Quick extract with suggested notes from a paper", "07_brief": "30-second card with citation, objective, method, result and limitation",
-                "01_paper": "PaperLens popup with the details detected from a paper", "02_checklist": "Reading checklist with progress",
-                "03_notes": "Structured notes of a paper", "04_library": "PaperLens library with saved papers",
-                "05_stats": "Reading stats by status and collection"},
+                "01_paper": "PaperLens popup with the details detected from a paper", "08_templates": "Machine learning reading template with its checklist and reading quality",
+                "09_panel": "A paper with PaperLens open in the side panel", "10_custom": "Editing a custom reading template",
+                "04_library": "PaperLens library showing half-read papers with their reading quality",
+                "05_stats": "Reading stats with reading quality, status and collection"},
     },
     "es": {
         "path": "es/", "root": "../", "locale": "es_ES", "other": "../", "other_label": "English",
         "title": "PaperLens – Saca lo importante de cada paper | Extensión gratis para Chrome y Edge",
-        "desc": "Lee papers académicos gratis en Chrome y Edge. Guarda sus datos, toma notas estructuradas, usa la lista de lectura y exporta citas en BibTeX o APA. Sin cuenta y sin rastreo.",
+        "desc": "Lee papers académicos gratis en Chrome y Edge. Guarda sus datos, toma notas con una plantilla de lectura para cada tipo de estudio, tenlas abiertas en el panel lateral y exporta citas en BibTeX o APA. Sin cuenta y sin rastreo.",
         "nav": ["Cómo funciona", "Funciones", "Privacidad", "Preguntas"],
         "h1": "Saca lo importante de cada paper, <mark>rápido.</mark>",
-        "lead": "PaperLens guarda el paper que estás leyendo con su título, autores, año, revista, DOI y resumen ya completos. Lee las secciones del paper, te sugiere las notas y saca las cifras clave. Luego marcas un checklist de lectura, copias una ficha de 30 segundos y exportas una cita limpia.",
+        "lead": "PaperLens guarda el paper que estás leyendo con su título, autores, año, revista, DOI y resumen ya completos. Lee las secciones del paper, te sugiere las notas y saca las cifras clave. Eliges la plantilla de lectura según el tipo de estudio, marcas su checklist, copias una ficha de 30 segundos y exportas una cita limpia.",
         "cta_chrome": "Agregar a Chrome", "cta_edge": "Agregar a Edge",
         "badges": ["Gratis", "Sin cuenta", "Funciona con Zotero", "Español e inglés"],
         "how_h": "Cómo funciona",
         "how": [("Abre un paper", "La página del artículo o el PDF, en Chrome o Edge."),
                 ("Guárdalo en un clic", "Haz clic en PaperLens o pulsa Alt+Shift+L. Los datos se completan solos."),
-                ("Anota, marca, exporta", "Notas estructuradas, un checklist de lectura y luego Markdown, BibTeX o APA.")],
+                ("Anota, marca, exporta", "Notas y checklist del tipo de estudio, en el popup o en el panel lateral, y luego Markdown, BibTeX o APA.")],
         "feat_h": "Todo lo que necesitas para leer bien un paper",
         "feats": [
             ("06_quick", "Notas sugeridas desde el propio paper", "PaperLens lee los Métodos, Resultados y Discusión y propone un fragmento corto para tu objetivo, hipótesis, métodos, resultados y limitaciones. Añade o descarta cada uno con un clic. También lista las cifras clave (n, valores p, IC 95 %, odds ratios, tamaños de efecto) y los títulos de cada figura y tabla."),
+            ("08_templates", "Una plantilla de lectura para cada tipo de estudio", "Genérica, ensayo clínico, revisión sistemática o metaanálisis, estudio cualitativo, machine learning y humanidades. Cada una tiene sus notas y un checklist de lectura crítica basado en CONSORT, PRISMA, CASP y guías parecidas. Una barra de calidad de lectura muestra cuánto has leído el paper."),
+            ("09_panel", "Tus notas junto al paper, en el panel lateral", "Abre PaperLens en el panel lateral del navegador y sigue escribiendo mientras lees. Sigue la pestaña en la que estás, guarda mientras escribes, y lo que envías con el clic derecho aparece ahí al instante."),
+            ("10_custom", "Haz tuyas las plantillas", "Duplica una plantilla y adáptala a tu área, o crea una desde cero: añade, renombra y ordena notas y puntos del checklist. Compártela con tu grupo de investigación en un archivo JSON."),
             ("07_brief", "Una ficha de 30 segundos por paper", "La cita APA, el objetivo, el método, el resultado principal, la limitación y las cifras clave en una sola vista. Cópiala a Word, Google Docs, Notion o al chat de tu grupo. Selecciona cualquier texto y pulsa Alt+Shift+K, Alt+Shift+M o Alt+Shift+Q, o haz clic derecho, para enviarlo directo a una nota."),
             ("01_paper", "Los datos se completan solos", "PaperLens lee las etiquetas académicas de la página (citation_*, Dublin Core, schema.org) y las primeras páginas del PDF, incluidos los PDF incrustados en repositorios y visores. También puedes analizar un PDF de tu equipo."),
-            ("03_notes", "Notas con estructura", "Objetivo, hipótesis, métodos, resultados clave, limitaciones, citas útiles, notas personales y tu decisión de cita. Cada paper termina con la misma ficha clara."),
-            ("02_checklist", "Un checklist para leer a fondo", "Siete puntos de lectura con barra de progreso, más estado, valoración de 5 estrellas, etiquetas y colecciones para cada capítulo o proyecto."),
-            ("04_library", "Tu biblioteca, con buscador", "Busca en títulos, autores, etiquetas y notas. Filtra por colección, ordena por fecha, año, valoración o estado, y actualiza varios papers a la vez."),
-            ("05_stats", "Mira cómo avanza tu lectura", "Papers por estado y por colección, avance del checklist y papers guardados por semana."),
+            ("04_library", "Tu biblioteca, con lo que dejaste a medias", "Cada paper muestra su calidad de lectura. Filtra los papers que empezaste y no terminaste, busca en títulos, autores, etiquetas y notas, ordena por calidad, fecha o valoración, y actualiza varios papers a la vez."),
+            ("05_stats", "Mira cómo avanza tu lectura", "Calidad de lectura media, papers por nivel (hojeado, parcial, a fondo), papers por estado y por colección, y papers guardados por semana."),
         ],
         "cite_h": "Tu cuaderno de lectura, junto a tu gestor de referencias",
         "cite_p": "PaperLens no busca reemplazar a Zotero ni a Mendeley. Es donde piensas sobre un paper. Al terminar, exporta BibTeX listo para Zotero, Mendeley o LaTeX (autores unidos con «and», caracteres especiales escapados y arXiv como eprint), copia una cita APA 7 o descarga tus notas en Markdown para Obsidian o Notion.",
         "priv_h": "Tus papers se quedan en tu navegador",
         "priv": ["Sin cuenta ni registro.", "Sin servidor: las notas se guardan con chrome.storage.local.", "Sin analítica y sin rastreo.",
-                 "Solo lee la pestaña donde lo abres, cuando lo abres.", "¿Un PDF de otro sitio? El navegador te pide permiso antes."],
+                 "Solo lee una página cuando guardas un paper o envías texto a una nota.", "¿Un PDF de otro sitio? El navegador te pide permiso antes."],
         "priv_link": "Leer la política de privacidad",
         "faq_h": "Preguntas",
         "faq": [
             ("¿PaperLens es gratis?", "Sí. Todas las funciones están incluidas. Si te sirve, puedes apoyar a Korat Solutions en Ko-fi."),
             ("¿Funciona con PDF?", "Sí. Abre el PDF en Chrome o Edge y guárdalo: PaperLens lee sus primeras páginas para encontrar el título, los autores, el año, el DOI y las secciones. También funciona con PDF incrustados en páginas de repositorios y con PDF de tu equipo."),
             ("¿Reemplaza a Zotero?", "No, funciona junto a él. Usa Zotero para tus referencias y PaperLens para tus notas de lectura; la exportación a BibTeX mueve las citas entre ambos."),
-            ("¿Dónde se guardan mis notas?", "Solo en tu navegador. Puedes exportar toda la biblioteca a un archivo JSON como copia de seguridad e importarla en otro equipo."),
+            ("¿Dónde se guardan mis notas?", "Solo en tu navegador. Puedes exportar toda la biblioteca, con tus plantillas, a un archivo JSON como copia de seguridad e importarla en otro equipo."),
+            ("¿Puedo usar mi propia plantilla de lectura?", "Sí. Duplica una plantilla incluida o crea una nueva, y expórtala en JSON para que tu grupo de investigación importe la misma plantilla."),
             ("¿En qué navegadores funciona?", "Instala PaperLens desde Chrome Web Store para Google Chrome o desde Microsoft Edge Add-ons para Edge."),
         ],
         "final_h": "Lee tu próximo paper con PaperLens",
@@ -113,9 +118,10 @@ T = {
         "follow": "Sigue a Korat Solutions", "donate": "Apoya en Ko-fi", "privacy": "Privacidad",
         "made": "Hecho por Korat Solutions",
         "alt": {"06_quick": "Extracción rápida con notas sugeridas de un paper", "07_brief": "Ficha de 30 segundos con cita, objetivo, método, resultado y limitación",
-                "01_paper": "Popup de PaperLens con los datos detectados de un paper", "02_checklist": "Checklist de lectura con progreso",
-                "03_notes": "Notas estructuradas de un paper", "04_library": "Biblioteca de PaperLens con papers guardados",
-                "05_stats": "Métricas de lectura por estado y colección"},
+                "01_paper": "Popup de PaperLens con los datos detectados de un paper", "08_templates": "Plantilla de lectura de machine learning con su checklist y la calidad de lectura",
+                "09_panel": "Un paper con PaperLens abierto en el panel lateral", "10_custom": "Edición de una plantilla de lectura propia",
+                "04_library": "Biblioteca de PaperLens con los papers a medias y su calidad de lectura",
+                "05_stats": "Métricas con calidad de lectura, estado y colección"},
     },
 }
 
@@ -142,7 +148,7 @@ EXTRA = {
                        ("<b>accept</b> the suggested notes and key figures", "read from Methods, Results, Discussion"),
                        ("<b>for each</b> section <b>do</b>", ""),
                        ("&nbsp;&nbsp;&nbsp;&nbsp;send a selection to a note with Alt+Shift+K, M or Q", "or right-click"),
-                       ("<b>tick</b> the checklist; rate; tag; file in a collection", ""),
+                       ("<b>pick</b> the template for the study type; <b>tick</b> its checklist", "in the popup or the side panel"),
                        ("<b>return</b> a 30-second card, BibTeX, APA 7 or Markdown", "ready for Zotero, LaTeX or Obsidian")],
         "algo_kw": "Algorithm",
         "data_stmt": "Statement",
@@ -165,7 +171,7 @@ EXTRA = {
                        ("<b>aceptar</b> las notas sugeridas y las cifras clave", "leídas de Métodos, Resultados, Discusión"),
                        ("<b>para cada</b> sección <b>hacer</b>", ""),
                        ("&nbsp;&nbsp;&nbsp;&nbsp;enviar una selección a una nota con Alt+Shift+K, M o Q", "o clic derecho"),
-                       ("<b>marcar</b> el checklist; valorar; etiquetar; archivar en una colección", ""),
+                       ("<b>elegir</b> la plantilla del tipo de estudio; <b>marcar</b> su checklist", "en el popup o el panel lateral"),
                        ("<b>devolver</b> una ficha de 30 s, BibTeX, APA 7 o Markdown", "listo para Zotero, LaTeX u Obsidian")],
         "algo_kw": "Algoritmo",
         "data_stmt": "Declaración",
@@ -461,14 +467,15 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <a class="brand" href="../"><img src="../assets/icon128.png" width="36" height="36" alt="">PaperLens</a>
 <a class="switch" href="#es">Leer en español ↓</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: December 13, 2026 · Version @VERSION@</p>
+<p class="date">Last updated: December 14, 2026 · Version @VERSION@</p>
 <p>PaperLens is a Chrome and Edge extension by Korat Solutions that helps you read academic papers and take structured notes. This policy explains what it does with data. In short: <strong>PaperLens does not collect, transmit, share or sell any personal data.</strong></p>
 <h2>Data stored on your device</h2>
-<p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, and your settings (language and theme). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first.</p>
+<p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, your reading templates, and your settings (language, theme and whether the icon opens the side panel). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first.</p>
 <h2>What PaperLens reads and when</h2>
 <table><tr><th>Permission</th><th>Why</th></tr>
 <tr><td>activeTab, scripting</td><td>When you click the PaperLens icon, it reads the title, URL and academic metadata of that tab only, to save the paper. It does not read other tabs or browse in the background, and it does not change the page.</td></tr>
-<tr><td>Optional access to a site</td><td>If a paper shows a PDF hosted on another site, Your browser asks your permission for that site. With it, PaperLens downloads that PDF directly from the site, without sending your cookies, and reads it on your device. You can decline.</td></tr>
+<tr><td>Optional access to a site</td><td>If a paper shows a PDF hosted on another site, your browser asks your permission for that site. With it, PaperLens downloads that PDF directly from the site, without sending your cookies, and reads it on your device. The side panel asks for access to the pages you open only if you press "Allow reading pages", so it can show the paper of the tab in front; it reads a page only when you save a paper or send text to a note. You can decline.</td></tr>
+<tr><td>sidePanel</td><td>Opens PaperLens next to the page, when you ask for it.</td></tr>
 <tr><td>storage</td><td>Keeps your library in this browser.</td></tr>
 <tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link, "Add to PaperLens" on selected text, and their confirmation notices.</td></tr>
 <tr><td>Keyboard shortcuts</td><td>When you press a PaperLens shortcut, it reads the text you selected in that tab, only at that moment, and adds it to your note.</td></tr></table>
@@ -483,14 +490,15 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <hr>
 <section id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="date">Última actualización: 13 de diciembre de 2026 · Versión @VERSION@</p>
+<p class="date">Última actualización: 14 de diciembre de 2026 · Versión @VERSION@</p>
 <p>PaperLens es una extensión de Korat Solutions para Chrome y Edge que permite leer artículos académicos y guardar notas estructuradas. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, transmite, comparte ni vende datos personales.</strong></p>
 <h2>Datos guardados en tu equipo</h2>
-<p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, y tus ajustes (idioma y tema). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON.</p>
+<p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, tus plantillas de lectura y tus ajustes (idioma, tema y si el icono abre el panel lateral). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON.</p>
 <h2>Qué lee PaperLens y cuándo</h2>
 <table><tr><th>Permiso</th><th>Para qué</th></tr>
 <tr><td>activeTab, scripting</td><td>Cuando haces clic en el icono de PaperLens, lee el título, la URL y los metadatos académicos solo de esa pestaña, para guardar el paper. No lee otras pestañas ni navega en segundo plano, y no modifica la página.</td></tr>
-<tr><td>Acceso opcional a un sitio</td><td>Si un paper muestra un PDF alojado en otro sitio, El navegador te pide permiso para ese sitio. Con él, PaperLens descarga ese PDF directo desde el sitio, sin enviar tus cookies, y lo lee en tu equipo. Puedes negarlo.</td></tr>
+<tr><td>Acceso opcional a un sitio</td><td>Si un paper muestra un PDF alojado en otro sitio, el navegador te pide permiso para ese sitio. Con él, PaperLens descarga ese PDF directo desde el sitio, sin enviar tus cookies, y lo lee en tu equipo. El panel lateral pide acceso a las páginas que abres solo si pulsas «Permitir leer páginas», para mostrar el paper de la pestaña de enfrente; lee una página solo cuando guardas un paper o envías texto a una nota. Puedes negarlo.</td></tr>
+<tr><td>sidePanel</td><td>Abre PaperLens junto a la página, cuando tú lo pides.</td></tr>
 <tr><td>storage</td><td>Guarda tu biblioteca en este navegador.</td></tr>
 <tr><td>contextMenus, notifications</td><td>«Guardar en PaperLens» sobre un enlace, «Añadir a PaperLens» sobre texto seleccionado y sus avisos de confirmación.</td></tr>
 <tr><td>Atajos de teclado</td><td>Cuando pulsas un atajo de PaperLens, lee el texto que seleccionaste en esa pestaña, solo en ese momento, y lo añade a tu nota.</td></tr></table>
