@@ -9,7 +9,7 @@ ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
 CHROME_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"
 EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/paperlens-%E2%80%93-notas-y-citas/eobbngghjkippkpnifpeaijmpgiaeima"
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 PAYPAL = "https://paypal.me/koratsolutions"
 ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>'
@@ -40,7 +40,7 @@ T = {
         "how_h": "How it works",
         "how": [("Open a paper", "The article page or the PDF, in Chrome or Edge."),
                 ("Save it in one click", "Click PaperLens or press Alt+Shift+L. The details fill themselves in."),
-                ("Note, tick, export", "Notes and a checklist for the study type, in the popup or the side panel, then Excel, Obsidian, BibTeX, RIS or APA.")],
+                ("Note, tick, export", "Notes and a checklist for the study type, in the popup or the side panel, then Excel, Obsidian, BibTeX, RIS, APA or Vancouver.")],
         "feat_h": "Everything you need to read a paper properly",
         "feats": [
             ("06_quick", "Suggested notes from the paper itself", "PaperLens reads the Methods, Results and Discussion and proposes a short passage for your objective, hypothesis, methods, results and limitations. Add or discard each one with a click. It also lists the key figures (n, p values, 95% CIs, odds ratios, effect sizes) and the captions of every figure and table. In Chrome on a supported computer, it can also draft your empty notes with the browser’s built-in AI, on your device."),
@@ -54,7 +54,7 @@ T = {
             ("05_stats", "See how your reading goes", "Average reading quality, papers per level (skimmed, partial, thorough), papers by status and collection, and papers saved per week."),
         ],
         "cite_h": "Your reading notebook, next to your reference manager",
-        "cite_p": "PaperLens does not try to replace Zotero or Mendeley. It is where you think about a paper. When you are done, export BibTeX ready for Zotero, Mendeley or LaTeX (authors joined with “and”, special characters escaped, arXiv as eprint), export RIS for EndNote, copy an APA 7 citation, or send your notes to Obsidian. Already have a Zotero library? Import it as BibTeX or RIS.",
+        "cite_p": "PaperLens does not try to replace Zotero or Mendeley. It is where you think about a paper. When you are done, export BibTeX ready for Zotero, Mendeley or LaTeX (authors joined with “and”, special characters escaped, arXiv as eprint), export RIS for EndNote, copy an APA 7 or Vancouver citation, or send your notes to Obsidian. Already have a Zotero library? Import it as BibTeX or RIS.",
         "priv_h": "Your papers stay in your browser",
         "priv": ["No account and no sign-up.", "No server: notes are saved with chrome.storage.local.", "No analytics and no tracking.",
                  "It reads a page only when you save a paper or send text to a note.", "A PDF from another site? Your browser asks you first.",
@@ -95,7 +95,7 @@ T = {
         "how_h": "Cómo funciona",
         "how": [("Abre un paper", "La página del artículo o el PDF, en Chrome o Edge."),
                 ("Guárdalo en un clic", "Haz clic en PaperLens o pulsa Alt+Shift+L. Los datos se completan solos."),
-                ("Anota, marca, exporta", "Notas y checklist del tipo de estudio, en el popup o en el panel lateral, y luego Excel, Obsidian, BibTeX, RIS o APA.")],
+                ("Anota, marca, exporta", "Notas y checklist del tipo de estudio, en el popup o en el panel lateral, y luego Excel, Obsidian, BibTeX, RIS, APA o Vancouver.")],
         "feat_h": "Todo lo que necesitas para leer bien un paper",
         "feats": [
             ("06_quick", "Notas sugeridas desde el propio paper", "PaperLens lee los Métodos, Resultados y Discusión y propone un fragmento corto para tu objetivo, hipótesis, métodos, resultados y limitaciones. Añade o descarta cada uno con un clic. También lista las cifras clave (n, valores p, IC 95 %, odds ratios, tamaños de efecto) y los títulos de cada figura y tabla."),
@@ -109,7 +109,7 @@ T = {
             ("05_stats", "Mira cómo avanza tu lectura", "Calidad de lectura media, papers por nivel (hojeado, parcial, a fondo), papers por estado y por colección, y papers guardados por semana."),
         ],
         "cite_h": "Tu cuaderno de lectura, junto a tu gestor de referencias",
-        "cite_p": "PaperLens no busca reemplazar a Zotero ni a Mendeley. Es donde piensas sobre un paper. Al terminar, exporta BibTeX listo para Zotero, Mendeley o LaTeX (autores unidos con «and», caracteres especiales escapados y arXiv como eprint), exporta RIS para EndNote, copia una cita APA 7 o lleva tus notas a Obsidian. ¿Ya tienes una biblioteca en Zotero? Impórtala en BibTeX o RIS.",
+        "cite_p": "PaperLens no busca reemplazar a Zotero ni a Mendeley. Es donde piensas sobre un paper. Al terminar, exporta BibTeX listo para Zotero, Mendeley o LaTeX (autores unidos con «and», caracteres especiales escapados y arXiv como eprint), exporta RIS para EndNote, copia una cita APA 7 o Vancouver, o lleva tus notas a Obsidian. ¿Ya tienes una biblioteca en Zotero? Impórtala en BibTeX o RIS.",
         "priv_h": "Tus papers se quedan en tu navegador",
         "priv": ["Sin cuenta ni registro.", "Sin servidor: las notas se guardan con chrome.storage.local.", "Sin analítica y sin rastreo.",
                  "Solo lee una página cuando guardas un paper o envías texto a una nota.", "¿Un PDF de otro sitio? El navegador te pide permiso antes.",
