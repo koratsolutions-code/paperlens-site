@@ -9,8 +9,11 @@ ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
 CHROME_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"
 EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/paperlens-%E2%80%93-notas-y-citas/eobbngghjkippkpnifpeaijmpgiaeima"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
+PAYPAL = "https://paypal.me/koratsolutions"
+ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>'
+ICON_PAYPAL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.94c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.336a6.793 6.793 0 0 0 6.713-5.754c.31-1.953-.49-3.75-1.978-4.904z"/></svg>'
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
     ("Korat Solutions", "https://koratsolutions.dev", "korat-k.png", "img"),
@@ -60,7 +63,7 @@ T = {
         "priv_link": "Read the privacy policy",
         "faq_h": "Questions",
         "faq": [
-            ("Is PaperLens free?", "Yes. Every feature is included. If it helps you, you can support Korat Solutions on Ko-fi."),
+            ("Is PaperLens free?", "Yes. Every feature is included. If it helps you, you can support Korat Solutions on Ko-fi or PayPal."),
             ("Does it work with PDFs?", "Yes. Open the PDF in Chrome or Edge and save it: PaperLens reads its first pages to find the title, authors, year, DOI and sections. It also works with PDFs embedded in repository pages and with PDFs on your computer."),
             ("Does it replace Zotero?", "No, it works next to it. Keep Zotero for your references and use PaperLens for reading notes. Import your Zotero library as BibTeX or RIS, and export BibTeX or RIS back when you cite."),
             ("Can I build a literature matrix?", "Yes. In the Library, choose Export and then Excel or CSV: one row per paper, one column per note, for the papers shown, all of them or the ones you selected."),
@@ -71,7 +74,7 @@ T = {
         ],
         "final_h": "Read your next paper with PaperLens",
         "final_p": "Free, private and in English and Spanish.",
-        "follow": "Follow Korat Solutions", "donate": "Support on Ko-fi", "privacy": "Privacy",
+        "follow": "Follow Korat Solutions", "enjoy": "Enjoying PaperLens?", "donate": "Buy us a coffee on Ko-fi", "paypal": "Support via PayPal", "privacy": "Privacy",
         "made": "Made by Korat Solutions",
         "alt": {"06_quick": "Quick extract with suggested notes from a paper", "07_brief": "30-second card with citation, objective, method, result and limitation",
                 "01_paper": "PaperLens popup with the details detected from a paper", "08_templates": "Machine learning reading template with its checklist and reading quality",
@@ -115,7 +118,7 @@ T = {
         "priv_link": "Leer la política de privacidad",
         "faq_h": "Preguntas",
         "faq": [
-            ("¿PaperLens es gratis?", "Sí. Todas las funciones están incluidas. Si te sirve, puedes apoyar a Korat Solutions en Ko-fi."),
+            ("¿PaperLens es gratis?", "Sí. Todas las funciones están incluidas. Si te sirve, puedes apoyar a Korat Solutions en Ko-fi o PayPal."),
             ("¿Funciona con PDF?", "Sí. Abre el PDF en Chrome o Edge y guárdalo: PaperLens lee sus primeras páginas para encontrar el título, los autores, el año, el DOI y las secciones. También funciona con PDF incrustados en páginas de repositorios y con PDF de tu equipo."),
             ("¿Reemplaza a Zotero?", "No, funciona junto a él. Usa Zotero para tus referencias y PaperLens para tus notas de lectura. Importa tu biblioteca de Zotero en BibTeX o RIS, y exporta BibTeX o RIS de vuelta cuando cites."),
             ("¿Puedo armar una matriz de literatura?", "Sí. En la Biblioteca, elige Exportar y luego Excel o CSV: una fila por paper y una columna por nota, de los papers que se muestran, de todos o de los que seleccionaste."),
@@ -126,7 +129,7 @@ T = {
         ],
         "final_h": "Lee tu próximo paper con PaperLens",
         "final_p": "Gratis, privado y en español e inglés.",
-        "follow": "Sigue a Korat Solutions", "donate": "Apoya en Ko-fi", "privacy": "Privacidad",
+        "follow": "Sigue a Korat Solutions", "enjoy": "¿Te gustó PaperLens?", "donate": "Invítanos un café en Ko-fi", "paypal": "Apoyar con PayPal", "privacy": "Privacidad",
         "made": "Hecho por Korat Solutions",
         "alt": {"06_quick": "Extracción rápida con notas sugeridas de un paper", "07_brief": "Ficha de 30 segundos con cita, objetivo, método, resultado y limitación",
                 "01_paper": "Popup de PaperLens con los datos detectados de un paper", "08_templates": "Plantilla de lectura de machine learning con su checklist y la calidad de lectura",
@@ -314,7 +317,8 @@ footer a{word-break:break-word}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--sheet);border:1.5px solid var(--navy);color:var(--navy)}
 .social a:hover,.social a:focus-visible{background:var(--navy);color:#fff}
 .social svg{width:20px;height:20px}.social img{width:24px;height:24px}.social a:has(img):hover,.social a:has(img):focus-visible{background:var(--skyhl);color:var(--navy)}
-.kofi{display:inline-block;background:#ff5e5b;color:var(--navy);border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
+.kofi{display:inline-flex;align-items:center;gap:8px;background:#ff5e5b;color:var(--navy);border-radius:4px;padding:11px 16px;font:700 15px var(--sans);text-decoration:none}
+.support{display:flex;flex-wrap:wrap;gap:8px}.kofi svg{width:18px;height:18px;flex-shrink:0}.kofi.paypal{background:#0070ba;color:#fff}
 .copy{margin-top:30px;padding-top:16px;border-top:1px solid #d9cfb9;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
 @media(max-width:900px){.hero .wrap,.feat,.priv .wrap,.cites,footer .grid{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) figure{order:0}.steps{grid-template-columns:minmax(0,1fr)}
@@ -444,7 +448,7 @@ def page(lang):
 <footer><div class="wrap">
 <div class="grid">
 <div><h2>{t['refs']}</h2><ol>{refs}<li>{EMAIL}</li></ol></div>
-<div><div class="social" aria-label="{t['follow']}">{social}</div><a class="kofi" href="{KOFI}" target="_blank" rel="noopener">{t['donate']}</a></div>
+<div><h2>{t['enjoy']}</h2><div class="social" aria-label="{t['follow']}">{social}</div><div class="support"><a class="kofi" href="{KOFI}" target="_blank" rel="noopener noreferrer">{ICON_CUP}{t['donate']}</a><a class="kofi paypal" href="{PAYPAL}" target="_blank" rel="noopener noreferrer">{ICON_PAYPAL}{t['paypal']}</a></div></div>
 </div>
 <div class="copy"><span>{t['copy']}</span><a href="{priv_href}">{t['privacy']}</a></div>
 </div></footer>
@@ -497,7 +501,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <h2>What PaperLens does not do</h2>
 <p>No account or sign-up. No analytics, tracking, advertising or cookies. No data sold or shared with third parties; the only request to a third party is the Crossref lookup you start yourself. No remote code: everything, including the bundled PDF reader (pdf.js), ships inside the extension.</p>
 <h2>Links in the extension</h2>
-<p>The menu links to koratsolutions.dev, to Korat Solutions on Instagram, X, TikTok and YouTube, and to Ko-fi for donations. They open only when you click them, and those sites have their own privacy policies.</p>
+<p>The menu links to koratsolutions.dev, to Korat Solutions on Instagram, X, TikTok and YouTube, and to Ko-fi and PayPal to support the project. They open only when you click them, and those sites have their own privacy policies.</p>
 <h2>Children</h2>
 <p>PaperLens is not directed at children under 13 and collects no data from anyone.</p>
 <h2>Changes and contact</h2>
@@ -523,7 +527,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <h2>Lo que PaperLens no hace</h2>
 <p>Sin cuenta ni registro. Sin analítica, rastreo, publicidad ni cookies. No vende ni comparte datos con terceros; la única consulta a un tercero es la de Crossref, que inicias tú. Sin código remoto: todo, incluido el lector de PDF (pdf.js), va dentro de la extensión.</p>
 <h2>Enlaces en la extensión</h2>
-<p>El menú enlaza a koratsolutions.dev, a Korat Solutions en Instagram, X, TikTok y YouTube, y a Ko-fi para donaciones. Solo se abren si haces clic, y esos sitios tienen sus propias políticas de privacidad.</p>
+<p>El menú enlaza a koratsolutions.dev, a Korat Solutions en Instagram, X, TikTok y YouTube, y a Ko-fi y PayPal para apoyar el proyecto. Solo se abren si haces clic, y esos sitios tienen sus propias políticas de privacidad.</p>
 <h2>Menores</h2>
 <p>PaperLens no está dirigida a menores de 13 años y no recopila datos de nadie.</p>
 <h2>Cambios y contacto</h2>
