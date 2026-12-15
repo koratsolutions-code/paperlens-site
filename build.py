@@ -9,7 +9,7 @@ ROOT = Path(__file__).parent
 BASE = "https://koratsolutions-code.github.io/paperlens-site/"
 CHROME_URL = "https://chromewebstore.google.com/detail/paperlens/kgndafhpfidifkpbbgblnjfjpjpmmkok"
 EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/paperlens-%E2%80%93-notas-y-citas/eobbngghjkippkpnifpeaijmpgiaeima"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 KOFI = "https://ko-fi.com/J2Q22BZ8T8"
 EMAIL = "koratsolutions@gmail.com"
 SOCIAL = [
@@ -40,7 +40,7 @@ T = {
                 ("Note, tick, export", "Notes and a checklist for the study type, in the popup or the side panel, then Excel, Obsidian, BibTeX, RIS or APA.")],
         "feat_h": "Everything you need to read a paper properly",
         "feats": [
-            ("06_quick", "Suggested notes from the paper itself", "PaperLens reads the Methods, Results and Discussion and proposes a short passage for your objective, hypothesis, methods, results and limitations. Add or discard each one with a click. It also lists the key figures (n, p values, 95% CIs, odds ratios, effect sizes) and the captions of every figure and table."),
+            ("06_quick", "Suggested notes from the paper itself", "PaperLens reads the Methods, Results and Discussion and proposes a short passage for your objective, hypothesis, methods, results and limitations. Add or discard each one with a click. It also lists the key figures (n, p values, 95% CIs, odds ratios, effect sizes) and the captions of every figure and table. In Chrome on a supported computer, it can also draft your empty notes with the browser’s built-in AI, on your device."),
             ("08_templates", "A reading template for each kind of study", "Generic, clinical trial, systematic review or meta-analysis, qualitative study, machine learning and humanities. Each one has its own notes and a critical appraisal checklist drawn from CONSORT, PRISMA, CASP and similar guides. A reading quality bar shows how far you have read the paper."),
             ("09_panel", "Notes next to the paper, in the side panel", "Open PaperLens in the browser's side panel and keep writing while you read. It follows the tab you are on, saves as you type, and anything you send with right-click shows up there at once."),
             ("10_custom", "Make the templates your own", "Duplicate a template and adapt it to your field, or start one from scratch: add, rename and reorder notes and checklist items. Share it with your research group as a JSON file."),
@@ -55,7 +55,8 @@ T = {
         "priv_h": "Your papers stay in your browser",
         "priv": ["No account and no sign-up.", "No server: notes are saved with chrome.storage.local.", "No analytics and no tracking.",
                  "It reads a page only when you save a paper or send text to a note.", "A PDF from another site? Your browser asks you first.",
-                 "Complete from DOI sends only the DOI to Crossref, only when you press it."],
+                 "Complete from DOI sends only the DOI to Crossref, only when you press it.",
+                 "Local AI drafts run on your device. The paper’s text is not sent anywhere."],
         "priv_link": "Read the privacy policy",
         "faq_h": "Questions",
         "faq": [
@@ -63,6 +64,7 @@ T = {
             ("Does it work with PDFs?", "Yes. Open the PDF in Chrome or Edge and save it: PaperLens reads its first pages to find the title, authors, year, DOI and sections. It also works with PDFs embedded in repository pages and with PDFs on your computer."),
             ("Does it replace Zotero?", "No, it works next to it. Keep Zotero for your references and use PaperLens for reading notes. Import your Zotero library as BibTeX or RIS, and export BibTeX or RIS back when you cite."),
             ("Can I build a literature matrix?", "Yes. In the Library, choose Export and then Excel or CSV: one row per paper, one column per note, for the papers shown, all of them or the ones you selected."),
+            ("Does PaperLens use AI?", "Only if you want it to, and only on your device. In Chrome on a supported computer, Quick extract offers to draft your empty notes with the browser’s built-in model. Nothing is sent to a cloud service, drafts are clearly marked, and you choose what to keep. Where the browser has no built-in model, the option does not appear."),
             ("Where are my notes saved?", "Only in your browser. You can export the whole library, with your templates, to a JSON file as a backup and import it again on another computer."),
             ("Can I use my own reading template?", "Yes. Duplicate a built-in template or create a new one, and export it as JSON so your research group can import the same template."),
             ("Which browsers does it support?", "Install PaperLens from the Chrome Web Store for Google Chrome or from Microsoft Edge Add-ons for Edge."),
@@ -108,7 +110,8 @@ T = {
         "priv_h": "Tus papers se quedan en tu navegador",
         "priv": ["Sin cuenta ni registro.", "Sin servidor: las notas se guardan con chrome.storage.local.", "Sin analítica y sin rastreo.",
                  "Solo lee una página cuando guardas un paper o envías texto a una nota.", "¿Un PDF de otro sitio? El navegador te pide permiso antes.",
-                 "«Completar desde DOI» envía solo el DOI a Crossref, y solo cuando lo pulsas."],
+                 "«Completar desde DOI» envía solo el DOI a Crossref, y solo cuando lo pulsas.",
+                 "Los borradores con IA local se hacen en tu equipo. El texto del paper no se envía a ninguna parte."],
         "priv_link": "Leer la política de privacidad",
         "faq_h": "Preguntas",
         "faq": [
@@ -116,6 +119,7 @@ T = {
             ("¿Funciona con PDF?", "Sí. Abre el PDF en Chrome o Edge y guárdalo: PaperLens lee sus primeras páginas para encontrar el título, los autores, el año, el DOI y las secciones. También funciona con PDF incrustados en páginas de repositorios y con PDF de tu equipo."),
             ("¿Reemplaza a Zotero?", "No, funciona junto a él. Usa Zotero para tus referencias y PaperLens para tus notas de lectura. Importa tu biblioteca de Zotero en BibTeX o RIS, y exporta BibTeX o RIS de vuelta cuando cites."),
             ("¿Puedo armar una matriz de literatura?", "Sí. En la Biblioteca, elige Exportar y luego Excel o CSV: una fila por paper y una columna por nota, de los papers que se muestran, de todos o de los que seleccionaste."),
+            ("¿PaperLens usa IA?", "Solo si quieres, y solo en tu equipo. En Chrome, en un equipo compatible, la extracción rápida ofrece redactar tus notas vacías con el modelo integrado del navegador. No se envía nada a un servicio en la nube, los borradores van marcados y tú eliges qué conservar. Si el navegador no trae ese modelo, la opción no aparece."),
             ("¿Dónde se guardan mis notas?", "Solo en tu navegador. Puedes exportar toda la biblioteca, con tus plantillas, a un archivo JSON como copia de seguridad e importarla en otro equipo."),
             ("¿Puedo usar mi propia plantilla de lectura?", "Sí. Duplica una plantilla incluida o crea una nueva, y expórtala en JSON para que tu grupo de investigación importe la misma plantilla."),
             ("¿En qué navegadores funciona?", "Instala PaperLens desde Chrome Web Store para Google Chrome o desde Microsoft Edge Add-ons para Edge."),
@@ -488,6 +492,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>storage</td><td>Keeps your library in this browser.</td></tr>
 <tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link, "Add to PaperLens" on selected text, and their confirmation notices.</td></tr>
 <tr><td>Keyboard shortcuts</td><td>When you press a PaperLens shortcut, it reads the text you selected in that tab, only at that moment, and adds it to your note.</td></tr></table>
+<h2>Local AI drafts (optional)</h2>
+<p>In browsers that include a built-in AI model running on your device (such as Chrome on a supported computer), Quick extract can draft your empty notes. Only when you press the button, PaperLens gives the paper's text to that on-device model through the browser's Prompt API. The model runs on your computer: PaperLens does not send the text to Korat Solutions or to any AI service. The first time, the browser itself downloads its model from its maker, as part of the browser. Drafts are stored with the paper, marked as AI drafts, until you add or discard them.</p>
 <h2>What PaperLens does not do</h2>
 <p>No account or sign-up. No analytics, tracking, advertising or cookies. No data sold or shared with third parties; the only request to a third party is the Crossref lookup you start yourself. No remote code: everything, including the bundled PDF reader (pdf.js), ships inside the extension.</p>
 <h2>Links in the extension</h2>
@@ -512,6 +518,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>storage</td><td>Guarda tu biblioteca en este navegador.</td></tr>
 <tr><td>contextMenus, notifications</td><td>«Guardar en PaperLens» sobre un enlace, «Añadir a PaperLens» sobre texto seleccionado y sus avisos de confirmación.</td></tr>
 <tr><td>Atajos de teclado</td><td>Cuando pulsas un atajo de PaperLens, lee el texto que seleccionaste en esa pestaña, solo en ese momento, y lo añade a tu nota.</td></tr></table>
+<h2>Borradores con IA local (opcional)</h2>
+<p>En los navegadores que traen un modelo de IA integrado que corre en tu equipo (como Chrome en un equipo compatible), la extracción rápida puede redactar tus notas vacías. Solo cuando pulsas el botón, PaperLens le pasa el texto del paper a ese modelo local mediante la Prompt API del navegador. El modelo corre en tu computador: PaperLens no envía el texto a Korat Solutions ni a ningún servicio de IA. La primera vez, el propio navegador descarga su modelo desde su fabricante, como parte del navegador. Los borradores se guardan con el paper, marcados como borradores de IA, hasta que los añades o descartas.</p>
 <h2>Lo que PaperLens no hace</h2>
 <p>Sin cuenta ni registro. Sin analítica, rastreo, publicidad ni cookies. No vende ni comparte datos con terceros; la única consulta a un tercero es la de Crossref, que inicias tú. Sin código remoto: todo, incluido el lector de PDF (pdf.js), va dentro de la extensión.</p>
 <h2>Enlaces en la extensión</h2>

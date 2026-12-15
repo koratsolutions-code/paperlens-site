@@ -24,7 +24,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <a class="brand" href="../"><img src="../assets/icon128.png" width="36" height="36" alt="">PaperLens</a>
 <a class="switch" href="#es">Leer en español ↓</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated: December 14, 2026 · Version 1.2.0</p>
+<p class="date">Last updated: December 14, 2026 · Version 1.3.0</p>
 <p>PaperLens is a Chrome and Edge extension by Korat Solutions that helps you read academic papers and take structured notes. This policy explains what it does with data. In short: <strong>PaperLens does not collect, share or sell any personal data.</strong> The only thing it ever sends out is a paper's DOI to Crossref, and only when you press "Complete from DOI".</p>
 <h2>Data stored on your device</h2>
 <p>Everything you save in PaperLens stays in your own browser, in <code>chrome.storage.local</code>: the papers you save (title, URL, authors, year, journal, DOI, abstract and section headings), your notes, checklist, status, rating, tags and collections, your reading templates, and your settings (language, theme and whether the icon opens the side panel). Korat Solutions has no server and never receives this data. Uninstalling the extension deletes it; you can export a JSON backup first. Exports (Excel, CSV, Obsidian, BibTeX, RIS, Markdown) and imports (BibTeX, RIS, JSON) are files you download or choose on your own computer; they never pass through a server.</p>
@@ -37,6 +37,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>storage</td><td>Keeps your library in this browser.</td></tr>
 <tr><td>contextMenus, notifications</td><td>"Save to PaperLens" on a link, "Add to PaperLens" on selected text, and their confirmation notices.</td></tr>
 <tr><td>Keyboard shortcuts</td><td>When you press a PaperLens shortcut, it reads the text you selected in that tab, only at that moment, and adds it to your note.</td></tr></table>
+<h2>Local AI drafts (optional)</h2>
+<p>In browsers that include a built-in AI model running on your device (such as Chrome on a supported computer), Quick extract can draft your empty notes. Only when you press the button, PaperLens gives the paper's text to that on-device model through the browser's Prompt API. The model runs on your computer: PaperLens does not send the text to Korat Solutions or to any AI service. The first time, the browser itself downloads its model from its maker, as part of the browser. Drafts are stored with the paper, marked as AI drafts, until you add or discard them.</p>
 <h2>What PaperLens does not do</h2>
 <p>No account or sign-up. No analytics, tracking, advertising or cookies. No data sold or shared with third parties; the only request to a third party is the Crossref lookup you start yourself. No remote code: everything, including the bundled PDF reader (pdf.js), ships inside the extension.</p>
 <h2>Links in the extension</h2>
@@ -48,7 +50,7 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <hr>
 <section id="es" lang="es">
 <h1>Política de privacidad</h1>
-<p class="date">Última actualización: 14 de diciembre de 2026 · Versión 1.2.0</p>
+<p class="date">Última actualización: 14 de diciembre de 2026 · Versión 1.3.0</p>
 <p>PaperLens es una extensión de Korat Solutions para Chrome y Edge que permite leer artículos académicos y guardar notas estructuradas. Esta política explica qué hace con los datos. En resumen: <strong>PaperLens no recopila, comparte ni vende datos personales.</strong> Lo único que envía fuera es el DOI de un paper a Crossref, y solo cuando pulsas «Completar desde DOI».</p>
 <h2>Datos guardados en tu equipo</h2>
 <p>Todo lo que guardas en PaperLens se queda en tu propio navegador, en <code>chrome.storage.local</code>: los papers que guardas (título, URL, autores, año, revista, DOI, resumen y títulos de sección), tus notas, checklist, estado, valoración, etiquetas y colecciones, tus plantillas de lectura y tus ajustes (idioma, tema y si el icono abre el panel lateral). Korat Solutions no tiene servidor y nunca recibe estos datos. Al desinstalar la extensión se borran; antes puedes exportar una copia en JSON. Las exportaciones (Excel, CSV, Obsidian, BibTeX, RIS, Markdown) y las importaciones (BibTeX, RIS, JSON) son archivos que descargas o eliges en tu propio equipo; nunca pasan por un servidor.</p>
@@ -61,6 +63,8 @@ hr{border:0;border-top:3px double #0f1b2d;margin:56px 0}
 <tr><td>storage</td><td>Guarda tu biblioteca en este navegador.</td></tr>
 <tr><td>contextMenus, notifications</td><td>«Guardar en PaperLens» sobre un enlace, «Añadir a PaperLens» sobre texto seleccionado y sus avisos de confirmación.</td></tr>
 <tr><td>Atajos de teclado</td><td>Cuando pulsas un atajo de PaperLens, lee el texto que seleccionaste en esa pestaña, solo en ese momento, y lo añade a tu nota.</td></tr></table>
+<h2>Borradores con IA local (opcional)</h2>
+<p>En los navegadores que traen un modelo de IA integrado que corre en tu equipo (como Chrome en un equipo compatible), la extracción rápida puede redactar tus notas vacías. Solo cuando pulsas el botón, PaperLens le pasa el texto del paper a ese modelo local mediante la Prompt API del navegador. El modelo corre en tu computador: PaperLens no envía el texto a Korat Solutions ni a ningún servicio de IA. La primera vez, el propio navegador descarga su modelo desde su fabricante, como parte del navegador. Los borradores se guardan con el paper, marcados como borradores de IA, hasta que los añades o descartas.</p>
 <h2>Lo que PaperLens no hace</h2>
 <p>Sin cuenta ni registro. Sin analítica, rastreo, publicidad ni cookies. No vende ni comparte datos con terceros; la única consulta a un tercero es la de Crossref, que inicias tú. Sin código remoto: todo, incluido el lector de PDF (pdf.js), va dentro de la extensión.</p>
 <h2>Enlaces en la extensión</h2>
